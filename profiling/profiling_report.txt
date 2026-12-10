@@ -1,0 +1,266 @@
+
+==========================================================================================
+1. CLIENTS.csv
+==========================================================================================
+542 lignes, 7 colonnes
+         colonne  vides  %vides  distincts  espaces_bord                                                               exemples
+       client_id     10     1.8        501             0                                                             1, 2, 3, 4
+             nom      0     0.0        501             0                                 Client_1, Client_2, Client_3, Client_4
+           ville     10     1.8         16             0                                          SFAX, London, New-York, TUNIS
+            pays     10     1.8         11             0                                         TN, UK, United States, Tunisia
+         segment     73    13.5          8            68                                          vip, VIP , standard, Standard
+           email     10     1.8        501             0 client1@mail.com, client2@mail.com, client3@mail.com, client4@mail.com
+date_inscription     10     1.8          4             0                                     2020-01-01, 2023-01-15, 2024-06-01
+
+--- Lignes sans client_id
+    client_id      nom ville pays segment email date_inscription
+530            INCONNU                                          
+531            INCONNU                                          
+532            INCONNU                                          
+533            INCONNU                                          
+534            INCONNU                                          
+535            INCONNU                                          
+536            INCONNU                                          
+537            INCONNU                                          
+538            INCONNU                                          
+539            INCONNU                                          
+
+--- Unicité de client_id
+client_id en double : 31 ids, 63 lignes, dont 60 lignes 100% identiques
+
+--- Doublons NON identiques (candidats SCD2) - brut puis standardisé
+    client_id       nom ville     pays segment             email date_inscription
+0           1  Client_1  SFAX       TN     vip  client1@mail.com       2020-01-01
+522         1  Client_1  SFAX       TN     vip  client1@mail.com       2020-01-01
+540         1  Client_1  Sfax  Tunisia     VIP  client1@mail.com       2023-01-15 
+  standardisé :
+    client_id       nom ville     pays segment             email date_inscription
+0           1  Client_1  SFAX  Tunisia     VIP  client1@mail.com       2020-01-01
+540         1  Client_1  SFAX  Tunisia     VIP  client1@mail.com       2023-01-15
+  => changement réel d'attribut suivi (ville/pays) : AUCUN
+
+    client_id       nom   ville    pays  segment             email date_inscription
+541         2  Client_2   Paris  France  Premium  client2@mail.com       2024-06-01
+1           2  Client_2  London      UK           client2@mail.com       2020-01-01 
+  standardisé :
+    client_id       nom   ville            pays  segment             email date_inscription
+541         2  Client_2   PARIS          France  PREMIUM  client2@mail.com       2024-06-01
+1           2  Client_2  LONDON  United Kingdom           client2@mail.com       2020-01-01
+  => changement réel d'attribut suivi (ville/pays) : ['ville', 'pays']
+
+
+--- Domaines de valeurs
+pays: [('Tunisia', 169), ('Tunisie', 68), ('US', 53), ('USA', 40), ('TN', 39), ('UK', 39), ('France', 37), ('Morocco', 35), ('Maroc', 31), ('United States', 21), ('', 10)]
+ville: [('NY', 53), ('TUNIS', 47), ('New York', 40), ('SFAX', 39), ('London', 39), ('Sfax', 39), ('Paris', 37), ('Casablanca', 35), ('Tuniss', 34), ('Casa', 31), ('tunis', 30), ('Tunis', 30), ('Sousse', 29), ('sfax', 28), ('New-York', 21), ('', 10)]
+segment (repr pour voir les espaces): [("'VIP'", 82), ("''", 73), ("'vip'", 71), ("'VIP '", 68), ("'PREMIUM'", 65), ("'standard'", 64), ("'Standard'", 60), ("'Premium'", 59)]
+date_inscription: [('2020-01-01', 530), ('', 10), ('2023-01-15', 1), ('2024-06-01', 1)]
+
+--- Cohérence ville -> pays (après UPPER/TRIM)
+ville
+CASA                         [Maroc]
+CASABLANCA                 [Morocco]
+LONDON                          [UK]
+NEW YORK                       [USA]
+NEW-YORK             [United States]
+NY                              [US]
+PARIS                       [France]
+SFAX          [TN, Tunisia, Tunisie]
+SOUSSE                     [Tunisia]
+TUNIS             [Tunisia, Tunisie]
+TUNISS                     [Tunisia]
+
+--- Email
+vides=10  dupliqués=32
+
+==========================================================================================
+2. PRODUITS.csv
+==========================================================================================
+100 lignes
+    colonne  vides  %vides  distincts  espaces_bord                                             exemples
+ produit_id      0     0.0        100             0                                           1, 2, 3, 4
+nom_produit      0     0.0        100             0           Produit_1, Produit_2, Produit_3, Produit_4
+  categorie      0     0.0          7             0 ALIMENTAIRE, Alimentaire, Electronique, electronique
+       prix      0     0.0        100             0                       807.53, 998.49, 664.53, 165.15
+     devise      0     0.0          8             0                                       USD, usd, $, €
+      stock      0     0.0         79             0                                     181, 11, 56, 150
+produit_id : min=1 max=100 doublons=0
+categorie: [('ALIMENTAIRE', 23), ('ELECTRONIQUE', 15), ('Electronique', 13), ('electronique', 13), ('Alimentaire', 12), ('Vetements', 12), ('VÊTEMENTS', 12)]
+devise: [('usd', 17), ('€', 14), ('USD', 12), ('TND', 12), ('EUR', 12), ('eur', 12), ('DT', 11), ('$', 10)]
+prix  : non numériques=0  <=0=0  min=14.0 max=1183.89
+stock : non numériques=0  <0=0  =0=1  min=0 max=197
+
+==========================================================================================
+3. TAUX_CHANGE.csv
+==========================================================================================
+      colonne  vides  %vides  distincts  espaces_bord                                       exemples
+         date      0     0.0        730             0 2023-01-01, 2023-01-02, 2023-01-03, 2023-01-04
+       devise      0     0.0          3             0                                  EUR, USD, TND
+taux_vers_TND      0     0.0       1300             0                    3.2996, 2.9934, 1.0, 3.2682
+période : 2023-01-01 -> 2024-12-30   dates invalides=0   doublons (date,devise)=0
+  EUR: 730 lignes, jours manquants=0, taux min=3.2001 max=3.4998
+  TND: 730 lignes, jours manquants=0, taux min=1.0 max=1.0
+  USD: 730 lignes, jours manquants=0, taux min=2.9001 max=3.1989
+
+==========================================================================================
+4. VENTES.csv
+==========================================================================================
+8100 lignes, colonnes=['vente_id', 'client_id', 'produit_id', 'date', 'quantite', 'montant', 'devise']
+   colonne  vides  %vides  distincts  espaces_bord                                       exemples
+  vente_id      0     0.0       8000             0                                     1, 2, 3, 4
+ client_id    233     2.9        521             0                              262, 93, 190, 183
+produit_id    233     2.9        109             0                                  86, 99, 8, 41
+      date    233     2.9        723             0 2024-07-26, 2023-10-18, 2024-08-24, 2023-13-45
+  quantite    233     2.9          8             0                                     2, 3, 1, 4
+   montant    233     2.9       7480             0                  1967.84, 560.86, -10, 1864.19
+    devise   1535    19.0          5             0                             eur, USD, TND, EUR
+
+--- Complétude / unicité
+lignes vides (seul vente_id rempli) : 233
+vente_id en double : 100  dont lignes 100% identiques : 100
+
+--- Règles métier
+quantite : valeurs=[-2, -1, 1, 2, 3, 4, 5]  <0 (retours)=392
+montant  : min=-10.0 max=1999.62  =-10 : 136
+montant<=0 & quantite>0 : 130
+retour (q<0) & montant<0 : 6
+devise: [('USD', 2687), ('eur', 1315), ('', 1302), ('EUR', 1297), ('TND', 1266)]
+dates invalides : 250 [('2023-13-45', 250)]  période : 2023-01-01 00:00:00 -> 2024-12-21 00:00:00
+dates hors couverture Taux_change : 0
+
+--- Intégrité référentielle
+client_id inconnus  : 321 lignes -> ids ['501', '502', '503', '504', '505', '506', '507', '508', '509', '510', '511', '512', '513', '514', '515', '516', '517', '518', '519', '520']
+produit_id inconnus : 582 lignes -> ids ['101', '102', '103', '104', '105', '106', '107', '108']
+
+==========================================================================================
+5. VENTES_STREAM.json
+==========================================================================================
+200 lignes, colonnes=['vente_id', 'client_id', 'produit_id', 'date', 'quantite', 'montant', 'devise', 'source']
+   colonne  vides  %vides  distincts  espaces_bord                      exemples
+  vente_id      0     0.0        200             0        9000, 9001, 9002, 9003
+ client_id      0     0.0        158             0              90, 378, 32, 130
+produit_id      0     0.0         85             0                 81, 11, 26, 3
+      date      0     0.0          1             0           2024-11-10 16:39:10
+  quantite      0     0.0          3             0                       3, 2, 1
+   montant      0     0.0        200             0 145.98, 312.09, 261.43, 362.5
+    devise      0     0.0          1             0                           EUR
+    source      0     0.0          1             0                           web
+
+--- Complétude / unicité
+lignes vides (seul vente_id rempli) : 0
+vente_id en double : 0  dont lignes 100% identiques : 0
+
+--- Règles métier
+quantite : valeurs=[1, 2, 3]  <0 (retours)=0
+montant  : min=20.75 max=499.19  =-10 : 0
+montant<=0 & quantite>0 : 0
+retour (q<0) & montant<0 : 0
+devise: [('EUR', 200)]
+dates invalides : 0 []  période : 2024-11-10 16:39:10 -> 2024-11-10 16:39:10
+dates hors couverture Taux_change : 0
+
+--- Intégrité référentielle
+client_id inconnus  : 0 lignes -> ids []
+produit_id inconnus : 0 lignes -> ids []
+chevauchement de vente_id avec Ventes.csv : 0
+
+==========================================================================================
+6. SIMULATION DE LA QUARANTAINE (décisions Q1, Q2, Q8, Q9, Q10)
+==========================================================================================
+  LIGNE_VIDE          230
+  MONTANT_INVALIDE    130
+  DATE_INVALIDE       246
+  CLIENT_INCONNU      318
+  PRODUIT_INCONNU     572
+ventes avec plusieurs raisons : 61
+
+lignes brutes (Bronze)         : 8100
+après dédoublonnage            : 8000
+lignes en quarantaine          : 1435
+TAUX DE QUARANTAINE (Q9 : / brut) : 17.72 %  (seuil énoncé : 5 %)
+lignes valides vers Silver     : 6565
+
+==========================================================================================
+7. ÉTUDE : le segment dépend-il du comportement d'achat ? (Q6)
+==========================================================================================
+          clients  nb_ventes  quantite   ca_tnd  nb_produits
+seg                                                         
+(VIDE)         58       12.3      37.6  33212.2         11.7
+PREMIUM       114       12.5      37.1  34553.3         11.8
+STANDARD      118       12.4      36.7  32737.9         11.7
+VIP           210       12.5      37.4  33812.8         11.9
+écart max entre segments sur nb_ventes: 0.8 %
+écart max entre segments sur quantite : 1.9 %
+écart max entre segments sur ca_tnd   : 5.4 %
+Lecture : si VIP/PREMIUM/STANDARD ont des moyennes quasi égales, le segment n'est pas
+expliqué par le comportement d'achat -> aucune base statistique pour imputer un segment.
+
+==========================================================================================
+8. IMPUTATION DU SEGMENT PAR LE COMPORTEMENT D'ACHAT (décision Q6 = b)
+==========================================================================================
+Clients avec segment : 442   sans segment : 58
+          clients   ca_total  ca_moyen  ca_median  %clients   %CA
+seg                                                              
+PREMIUM       114  3939077.1   34553.3    34495.9      25.8  26.4
+STANDARD      118  3863078.0   32737.9    31978.7      26.7  25.9
+VIP           210  7100695.3   33812.8    32641.3      47.5  47.6
+
+Répartition cible : VIP top 47.5 %, PREMIUM 25.8 % suivants, STANDARD 26.7 % restants
+
+--- Critère : Chiffre d'affaires (TND)
+Moyenne par segment : {'PREMIUM': 34553.3, 'STANDARD': 32737.9, 'VIP': 33812.8}
+Seuils : VIP >= 33,685.9   PREMIUM >= 26,148.5   sinon STANDARD
+Répartition obtenue (les ex aequo peuvent la décaler) : {'VIP': 47.5, 'STANDARD': 26.7, 'PREMIUM': 25.8}
+Matrice de confusion (lignes = réel, colonnes = prédit) :
+ca_tnd    PREMIUM  STANDARD  VIP
+seg                             
+PREMIUM        30        26   58
+STANDARD       31        35   52
+VIP            53        57  100
+Exactitude : 37.3 %
+
+--- Critère : Nombre d'articles achetés (somme des quantités)
+Moyenne par segment : {'PREMIUM': 37.1, 'STANDARD': 36.7, 'VIP': 37.4}
+Seuils : VIP >= 37.0   PREMIUM >= 30.0   sinon STANDARD
+Répartition obtenue (les ex aequo peuvent la décaler) : {'VIP': 50.2, 'STANDARD': 26.2, 'PREMIUM': 23.5}
+Matrice de confusion (lignes = réel, colonnes = prédit) :
+quantite  PREMIUM  STANDARD  VIP
+seg                             
+PREMIUM        24        32   58
+STANDARD       23        40   55
+VIP            57        44  109
+Exactitude : 39.1 %
+
+--- Critère : Nombre d'achats (occurrences dans Ventes)
+Moyenne par segment : {'PREMIUM': 12.5, 'STANDARD': 12.4, 'VIP': 12.5}
+Seuils : VIP >= 12.0   PREMIUM >= 10.0   sinon STANDARD
+Répartition obtenue (les ex aequo peuvent la décaler) : {'VIP': 59.7, 'PREMIUM': 20.6, 'STANDARD': 19.7}
+Matrice de confusion (lignes = réel, colonnes = prédit) :
+nb_ventes  PREMIUM  STANDARD  VIP
+seg                              
+PREMIUM         22        26   66
+STANDARD        23        26   69
+VIP             46        35  129
+Exactitude : 40.0 %
+
+--- Critère : Nombre de produits différents
+Moyenne par segment : {'PREMIUM': 11.8, 'STANDARD': 11.7, 'VIP': 11.9}
+Seuils : VIP >= 12.0   PREMIUM >= 10.0   sinon STANDARD
+Répartition obtenue (les ex aequo peuvent la décaler) : {'VIP': 50.9, 'PREMIUM': 25.3, 'STANDARD': 23.8}
+Matrice de confusion (lignes = réel, colonnes = prédit) :
+nb_produits  PREMIUM  STANDARD  VIP
+seg                                
+PREMIUM           26        31   57
+STANDARD          25        34   59
+VIP               61        40  109
+Exactitude : 38.2 %
+
+--- Comparaison des critères
+                                        critère  exactitude_%  écart_vs_hasard_pts                      imputation_58_clients
+                       Chiffre d'affaires (TND)          37.3                  1.0 {'VIP': 27, 'PREMIUM': 16, 'STANDARD': 15}
+Nombre d'articles achetés (somme des quantités)          39.1                  2.8  {'VIP': 30, 'STANDARD': 20, 'PREMIUM': 8}
+      Nombre d'achats (occurrences dans Ventes)          40.0                  3.7 {'VIP': 32, 'STANDARD': 15, 'PREMIUM': 11}
+                  Nombre de produits différents          38.2                  1.9 {'VIP': 30, 'STANDARD': 18, 'PREMIUM': 10}
+Références : hasard pondéré = 36.4 %   |   tout le monde VIP = 47.5 %
+Lecture : un critère n'est utile que s'il dépasse nettement le hasard ET la réponse 'tout VIP'.
+
+Rapport écrit dans : D:\3IDSD-ID\Atelier ID\seance 2\profiling\profiling_report.txt

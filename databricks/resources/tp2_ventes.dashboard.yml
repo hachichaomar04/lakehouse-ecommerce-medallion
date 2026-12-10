@@ -1,0 +1,9 @@
+# Dashboard AI/BI (équivalent de la Partie 5 Power BI) : page Ventes + page Retours + filtres
+resources:
+  dashboards:
+    tp2_ventes_dashboard:
+      display_name: TP2 - Analyse des ventes e-commerce
+      file_path: ../src/dashboards/tp2_ventes.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalog}
+      dataset_schema: gold

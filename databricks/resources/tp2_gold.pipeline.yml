@@ -1,0 +1,15 @@
+# Pipeline 2 : Gold (modèle en étoile). Séparé du pipeline 1 pour que le contrôle
+# qualité du job puisse bloquer la publication (un échec d'expectation dans un même
+# pipeline ne bloque pas les autres tables).
+resources:
+  pipelines:
+    tp2_gold:
+      name: tp2_gold
+      catalog: ${var.catalog}
+      schema: gold
+      serverless: true
+      continuous: false
+      root_path: ../src/pipelines/gold
+      libraries:
+        - glob:
+            include: ../src/pipelines/gold/**

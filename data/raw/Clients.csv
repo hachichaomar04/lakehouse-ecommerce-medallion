@@ -1,0 +1,543 @@
+client_id,nom,ville,pays,segment,email,date_inscription
+1,Client_1,SFAX,TN,vip,client1@mail.com,2020-01-01
+2,Client_2,London,UK,,client2@mail.com,2020-01-01
+3,Client_3,New-York,United States,VIP ,client3@mail.com,2020-01-01
+4,Client_4,London,UK,standard,client4@mail.com,2020-01-01
+5,Client_5,SFAX,TN,Standard,client5@mail.com,2020-01-01
+6,Client_6,TUNIS,Tunisia,,client6@mail.com,2020-01-01
+7,Client_7,New-York,United States,Premium,client7@mail.com,2020-01-01
+8,Client_8,Sousse,Tunisia,standard,client8@mail.com,2020-01-01
+9,Client_9,Tuniss,Tunisia,VIP ,client9@mail.com,2020-01-01
+10,Client_10,Sousse,Tunisia,Premium,client10@mail.com,2020-01-01
+11,Client_11,sfax,Tunisia,standard,client11@mail.com,2020-01-01
+12,Client_12,tunis,Tunisie,VIP ,client12@mail.com,2020-01-01
+13,Client_13,NY,US,PREMIUM,client13@mail.com,2020-01-01
+14,Client_14,sfax,Tunisia,Standard,client14@mail.com,2020-01-01
+15,Client_15,NY,US,standard,client15@mail.com,2020-01-01
+16,Client_16,Tunis,Tunisia,vip,client16@mail.com,2020-01-01
+17,Client_17,New York,USA,PREMIUM,client17@mail.com,2020-01-01
+18,Client_18,London,UK,vip,client18@mail.com,2020-01-01
+19,Client_19,Paris,France,VIP,client19@mail.com,2020-01-01
+20,Client_20,New-York,United States,Premium,client20@mail.com,2020-01-01
+21,Client_21,Casa,Maroc,Standard,client21@mail.com,2020-01-01
+22,Client_22,NY,US,vip,client22@mail.com,2020-01-01
+23,Client_23,Casa,Maroc,PREMIUM,client23@mail.com,2020-01-01
+24,Client_24,Casablanca,Morocco,,client24@mail.com,2020-01-01
+25,Client_25,Casablanca,Morocco,Premium,client25@mail.com,2020-01-01
+26,Client_26,NY,US,,client26@mail.com,2020-01-01
+27,Client_27,Tuniss,Tunisia,VIP ,client27@mail.com,2020-01-01
+28,Client_28,Paris,France,Premium,client28@mail.com,2020-01-01
+29,Client_29,Sfax,Tunisie,Premium,client29@mail.com,2020-01-01
+30,Client_30,SFAX,TN,standard,client30@mail.com,2020-01-01
+31,Client_31,Paris,France,,client31@mail.com,2020-01-01
+32,Client_32,tunis,Tunisie,vip,client32@mail.com,2020-01-01
+33,Client_33,Paris,France,vip,client33@mail.com,2020-01-01
+34,Client_34,Casablanca,Morocco,Standard,client34@mail.com,2020-01-01
+35,Client_35,New York,USA,VIP,client35@mail.com,2020-01-01
+36,Client_36,New York,USA,standard,client36@mail.com,2020-01-01
+37,Client_37,tunis,Tunisie,vip,client37@mail.com,2020-01-01
+38,Client_38,NY,US,,client38@mail.com,2020-01-01
+39,Client_39,NY,US,,client39@mail.com,2020-01-01
+40,Client_40,NY,US,standard,client40@mail.com,2020-01-01
+41,Client_41,Sousse,Tunisia,,client41@mail.com,2020-01-01
+42,Client_42,TUNIS,Tunisia,PREMIUM,client42@mail.com,2020-01-01
+43,Client_43,Tunis,Tunisia,vip,client43@mail.com,2020-01-01
+44,Client_44,tunis,Tunisie,VIP ,client44@mail.com,2020-01-01
+45,Client_45,Tuniss,Tunisia,Standard,client45@mail.com,2020-01-01
+46,Client_46,Casablanca,Morocco,PREMIUM,client46@mail.com,2020-01-01
+47,Client_47,sfax,Tunisia,Standard,client47@mail.com,2020-01-01
+48,Client_48,Tuniss,Tunisia,PREMIUM,client48@mail.com,2020-01-01
+49,Client_49,London,UK,,client49@mail.com,2020-01-01
+50,Client_50,tunis,Tunisie,Standard,client50@mail.com,2020-01-01
+51,Client_51,NY,US,Standard,client51@mail.com,2020-01-01
+52,Client_52,New York,USA,PREMIUM,client52@mail.com,2020-01-01
+53,Client_53,Tuniss,Tunisia,PREMIUM,client53@mail.com,2020-01-01
+54,Client_54,Casa,Maroc,VIP ,client54@mail.com,2020-01-01
+55,Client_55,Casa,Maroc,VIP ,client55@mail.com,2020-01-01
+56,Client_56,Casablanca,Morocco,,client56@mail.com,2020-01-01
+57,Client_57,NY,US,VIP,client57@mail.com,2020-01-01
+58,Client_58,Casablanca,Morocco,VIP ,client58@mail.com,2020-01-01
+59,Client_59,Sfax,Tunisie,VIP ,client59@mail.com,2020-01-01
+60,Client_60,London,UK,Standard,client60@mail.com,2020-01-01
+61,Client_61,Casa,Maroc,standard,client61@mail.com,2020-01-01
+62,Client_62,Sousse,Tunisia,Standard,client62@mail.com,2020-01-01
+63,Client_63,Paris,France,vip,client63@mail.com,2020-01-01
+64,Client_64,NY,US,vip,client64@mail.com,2020-01-01
+65,Client_65,London,UK,VIP,client65@mail.com,2020-01-01
+66,Client_66,London,UK,,client66@mail.com,2020-01-01
+67,Client_67,London,UK,VIP,client67@mail.com,2020-01-01
+68,Client_68,Paris,France,,client68@mail.com,2020-01-01
+69,Client_69,Paris,France,VIP ,client69@mail.com,2020-01-01
+70,Client_70,Tunis,Tunisia,vip,client70@mail.com,2020-01-01
+71,Client_71,Sousse,Tunisia,VIP ,client71@mail.com,2020-01-01
+72,Client_72,Casa,Maroc,Premium,client72@mail.com,2020-01-01
+73,Client_73,TUNIS,Tunisia,VIP,client73@mail.com,2020-01-01
+74,Client_74,Sousse,Tunisia,Premium,client74@mail.com,2020-01-01
+75,Client_75,TUNIS,Tunisia,VIP,client75@mail.com,2020-01-01
+76,Client_76,New-York,United States,standard,client76@mail.com,2020-01-01
+77,Client_77,New York,USA,,client77@mail.com,2020-01-01
+78,Client_78,New York,USA,VIP,client78@mail.com,2020-01-01
+79,Client_79,NY,US,,client79@mail.com,2020-01-01
+80,Client_80,Paris,France,VIP ,client80@mail.com,2020-01-01
+81,Client_81,NY,US,Standard,client81@mail.com,2020-01-01
+82,Client_82,Tunis,Tunisia,VIP ,client82@mail.com,2020-01-01
+83,Client_83,SFAX,TN,,client83@mail.com,2020-01-01
+84,Client_84,Casablanca,Morocco,VIP ,client84@mail.com,2020-01-01
+85,Client_85,Sfax,Tunisie,Premium,client85@mail.com,2020-01-01
+86,Client_86,NY,US,VIP ,client86@mail.com,2020-01-01
+87,Client_87,sfax,Tunisia,Premium,client87@mail.com,2020-01-01
+88,Client_88,TUNIS,Tunisia,VIP,client88@mail.com,2020-01-01
+89,Client_89,TUNIS,Tunisia,standard,client89@mail.com,2020-01-01
+90,Client_90,Casa,Maroc,PREMIUM,client90@mail.com,2020-01-01
+91,Client_91,TUNIS,Tunisia,VIP,client91@mail.com,2020-01-01
+92,Client_92,Sfax,Tunisie,Standard,client92@mail.com,2020-01-01
+93,Client_93,SFAX,TN,,client93@mail.com,2020-01-01
+94,Client_94,Casablanca,Morocco,,client94@mail.com,2020-01-01
+95,Client_95,New-York,United States,VIP,client95@mail.com,2020-01-01
+96,Client_96,Casa,Maroc,,client96@mail.com,2020-01-01
+97,Client_97,New York,USA,Standard,client97@mail.com,2020-01-01
+98,Client_98,NY,US,standard,client98@mail.com,2020-01-01
+99,Client_99,TUNIS,Tunisia,,client99@mail.com,2020-01-01
+100,Client_100,SFAX,TN,VIP,client100@mail.com,2020-01-01
+101,Client_101,Tuniss,Tunisia,standard,client101@mail.com,2020-01-01
+102,Client_102,Tuniss,Tunisia,PREMIUM,client102@mail.com,2020-01-01
+103,Client_103,Sfax,Tunisie,,client103@mail.com,2020-01-01
+104,Client_104,SFAX,TN,standard,client104@mail.com,2020-01-01
+105,Client_105,Casa,Maroc,Premium,client105@mail.com,2020-01-01
+106,Client_106,London,UK,vip,client106@mail.com,2020-01-01
+107,Client_107,London,UK,VIP ,client107@mail.com,2020-01-01
+108,Client_108,SFAX,TN,Premium,client108@mail.com,2020-01-01
+109,Client_109,TUNIS,Tunisia,PREMIUM,client109@mail.com,2020-01-01
+110,Client_110,NY,US,Standard,client110@mail.com,2020-01-01
+111,Client_111,New York,USA,standard,client111@mail.com,2020-01-01
+112,Client_112,Casablanca,Morocco,VIP,client112@mail.com,2020-01-01
+113,Client_113,Sfax,Tunisie,PREMIUM,client113@mail.com,2020-01-01
+114,Client_114,NY,US,vip,client114@mail.com,2020-01-01
+115,Client_115,NY,US,vip,client115@mail.com,2020-01-01
+116,Client_116,Tuniss,Tunisia,PREMIUM,client116@mail.com,2020-01-01
+117,Client_117,Casablanca,Morocco,Premium,client117@mail.com,2020-01-01
+118,Client_118,New York,USA,,client118@mail.com,2020-01-01
+119,Client_119,NY,US,VIP,client119@mail.com,2020-01-01
+120,Client_120,SFAX,TN,PREMIUM,client120@mail.com,2020-01-01
+121,Client_121,Tunis,Tunisia,VIP,client121@mail.com,2020-01-01
+122,Client_122,Paris,France,Premium,client122@mail.com,2020-01-01
+123,Client_123,Casablanca,Morocco,VIP,client123@mail.com,2020-01-01
+124,Client_124,Tuniss,Tunisia,standard,client124@mail.com,2020-01-01
+125,Client_125,Paris,France,Premium,client125@mail.com,2020-01-01
+126,Client_126,SFAX,TN,PREMIUM,client126@mail.com,2020-01-01
+127,Client_127,Sousse,Tunisia,Premium,client127@mail.com,2020-01-01
+128,Client_128,Paris,France,PREMIUM,client128@mail.com,2020-01-01
+129,Client_129,Sfax,Tunisie,VIP,client129@mail.com,2020-01-01
+130,Client_130,TUNIS,Tunisia,Standard,client130@mail.com,2020-01-01
+131,Client_131,NY,US,VIP ,client131@mail.com,2020-01-01
+132,Client_132,Casa,Maroc,Premium,client132@mail.com,2020-01-01
+133,Client_133,sfax,Tunisia,VIP ,client133@mail.com,2020-01-01
+134,Client_134,Sousse,Tunisia,VIP,client134@mail.com,2020-01-01
+135,Client_135,Tuniss,Tunisia,VIP,client135@mail.com,2020-01-01
+136,Client_136,Casablanca,Morocco,VIP,client136@mail.com,2020-01-01
+137,Client_137,New York,USA,vip,client137@mail.com,2020-01-01
+138,Client_138,NY,US,PREMIUM,client138@mail.com,2020-01-01
+139,Client_139,SFAX,TN,Standard,client139@mail.com,2020-01-01
+140,Client_140,TUNIS,Tunisia,VIP,client140@mail.com,2020-01-01
+141,Client_141,Sfax,Tunisie,VIP,client141@mail.com,2020-01-01
+142,Client_142,Sousse,Tunisia,VIP,client142@mail.com,2020-01-01
+143,Client_143,New-York,United States,VIP,client143@mail.com,2020-01-01
+144,Client_144,tunis,Tunisie,Standard,client144@mail.com,2020-01-01
+145,Client_145,NY,US,PREMIUM,client145@mail.com,2020-01-01
+146,Client_146,SFAX,TN,standard,client146@mail.com,2020-01-01
+147,Client_147,Tunis,Tunisia,VIP,client147@mail.com,2020-01-01
+148,Client_148,TUNIS,Tunisia,PREMIUM,client148@mail.com,2020-01-01
+149,Client_149,tunis,Tunisie,standard,client149@mail.com,2020-01-01
+150,Client_150,NY,US,Standard,client150@mail.com,2020-01-01
+151,Client_151,sfax,Tunisia,VIP ,client151@mail.com,2020-01-01
+152,Client_152,SFAX,TN,vip,client152@mail.com,2020-01-01
+153,Client_153,SFAX,TN,Premium,client153@mail.com,2020-01-01
+154,Client_154,Sousse,Tunisia,Premium,client154@mail.com,2020-01-01
+155,Client_155,Tunis,Tunisia,,client155@mail.com,2020-01-01
+156,Client_156,sfax,Tunisia,VIP ,client156@mail.com,2020-01-01
+157,Client_157,Sfax,Tunisie,vip,client157@mail.com,2020-01-01
+158,Client_158,tunis,Tunisie,PREMIUM,client158@mail.com,2020-01-01
+159,Client_159,sfax,Tunisia,Premium,client159@mail.com,2020-01-01
+160,Client_160,Casa,Maroc,VIP ,client160@mail.com,2020-01-01
+161,Client_161,Tunis,Tunisia,VIP,client161@mail.com,2020-01-01
+162,Client_162,NY,US,Premium,client162@mail.com,2020-01-01
+163,Client_163,sfax,Tunisia,VIP ,client163@mail.com,2020-01-01
+164,Client_164,London,UK,Premium,client164@mail.com,2020-01-01
+165,Client_165,Tuniss,Tunisia,vip,client165@mail.com,2020-01-01
+166,Client_166,New-York,United States,vip,client166@mail.com,2020-01-01
+167,Client_167,TUNIS,Tunisia,Standard,client167@mail.com,2020-01-01
+168,Client_168,TUNIS,Tunisia,,client168@mail.com,2020-01-01
+169,Client_169,TUNIS,Tunisia,vip,client169@mail.com,2020-01-01
+170,Client_170,SFAX,TN,vip,client170@mail.com,2020-01-01
+171,Client_171,Paris,France,VIP,client171@mail.com,2020-01-01
+172,Client_172,Sousse,Tunisia,VIP ,client172@mail.com,2020-01-01
+173,Client_173,SFAX,TN,Standard,client173@mail.com,2020-01-01
+174,Client_174,Sousse,Tunisia,VIP,client174@mail.com,2020-01-01
+175,Client_175,New-York,United States,vip,client175@mail.com,2020-01-01
+176,Client_176,Paris,France,VIP,client176@mail.com,2020-01-01
+177,Client_177,tunis,Tunisie,,client177@mail.com,2020-01-01
+178,Client_178,Casa,Maroc,PREMIUM,client178@mail.com,2020-01-01
+179,Client_179,New York,USA,Premium,client179@mail.com,2020-01-01
+180,Client_180,SFAX,TN,vip,client180@mail.com,2020-01-01
+181,Client_181,New York,USA,VIP ,client181@mail.com,2020-01-01
+182,Client_182,Paris,France,vip,client182@mail.com,2020-01-01
+183,Client_183,NY,US,VIP,client183@mail.com,2020-01-01
+184,Client_184,tunis,Tunisie,VIP,client184@mail.com,2020-01-01
+185,Client_185,Casablanca,Morocco,vip,client185@mail.com,2020-01-01
+186,Client_186,Sfax,Tunisie,standard,client186@mail.com,2020-01-01
+187,Client_187,New-York,United States,,client187@mail.com,2020-01-01
+188,Client_188,Paris,France,VIP,client188@mail.com,2020-01-01
+189,Client_189,TUNIS,Tunisia,Premium,client189@mail.com,2020-01-01
+190,Client_190,TUNIS,Tunisia,vip,client190@mail.com,2020-01-01
+191,Client_191,Sousse,Tunisia,PREMIUM,client191@mail.com,2020-01-01
+192,Client_192,Sousse,Tunisia,VIP,client192@mail.com,2020-01-01
+193,Client_193,Sousse,Tunisia,vip,client193@mail.com,2020-01-01
+194,Client_194,New-York,United States,VIP,client194@mail.com,2020-01-01
+195,Client_195,Sousse,Tunisia,vip,client195@mail.com,2020-01-01
+196,Client_196,sfax,Tunisia,VIP ,client196@mail.com,2020-01-01
+197,Client_197,Tuniss,Tunisia,PREMIUM,client197@mail.com,2020-01-01
+198,Client_198,TUNIS,Tunisia,VIP ,client198@mail.com,2020-01-01
+199,Client_199,Casablanca,Morocco,VIP,client199@mail.com,2020-01-01
+200,Client_200,TUNIS,Tunisia,VIP,client200@mail.com,2020-01-01
+201,Client_201,London,UK,Standard,client201@mail.com,2020-01-01
+202,Client_202,Casablanca,Morocco,Standard,client202@mail.com,2020-01-01
+203,Client_203,tunis,Tunisie,PREMIUM,client203@mail.com,2020-01-01
+204,Client_204,TUNIS,Tunisia,VIP ,client204@mail.com,2020-01-01
+205,Client_205,London,UK,VIP,client205@mail.com,2020-01-01
+206,Client_206,Tuniss,Tunisia,VIP,client206@mail.com,2020-01-01
+207,Client_207,Tuniss,Tunisia,VIP,client207@mail.com,2020-01-01
+208,Client_208,Casablanca,Morocco,standard,client208@mail.com,2020-01-01
+209,Client_209,Tuniss,Tunisia,VIP ,client209@mail.com,2020-01-01
+210,Client_210,Sousse,Tunisia,,client210@mail.com,2020-01-01
+211,Client_211,TUNIS,Tunisia,VIP,client211@mail.com,2020-01-01
+212,Client_212,Tunis,Tunisia,VIP ,client212@mail.com,2020-01-01
+213,Client_213,NY,US,Premium,client213@mail.com,2020-01-01
+214,Client_214,TUNIS,Tunisia,PREMIUM,client214@mail.com,2020-01-01
+215,Client_215,SFAX,TN,PREMIUM,client215@mail.com,2020-01-01
+216,Client_216,Casablanca,Morocco,PREMIUM,client216@mail.com,2020-01-01
+217,Client_217,sfax,Tunisia,PREMIUM,client217@mail.com,2020-01-01
+218,Client_218,London,UK,Premium,client218@mail.com,2020-01-01
+219,Client_219,sfax,Tunisia,VIP ,client219@mail.com,2020-01-01
+220,Client_220,New-York,United States,Premium,client220@mail.com,2020-01-01
+221,Client_221,tunis,Tunisie,standard,client221@mail.com,2020-01-01
+222,Client_222,Casablanca,Morocco,VIP,client222@mail.com,2020-01-01
+223,Client_223,NY,US,,client223@mail.com,2020-01-01
+224,Client_224,Tunis,Tunisia,standard,client224@mail.com,2020-01-01
+225,Client_225,NY,US,standard,client225@mail.com,2020-01-01
+226,Client_226,TUNIS,Tunisia,vip,client226@mail.com,2020-01-01
+227,Client_227,TUNIS,Tunisia,VIP ,client227@mail.com,2020-01-01
+228,Client_228,Tunis,Tunisia,VIP ,client228@mail.com,2020-01-01
+229,Client_229,Tunis,Tunisia,vip,client229@mail.com,2020-01-01
+230,Client_230,NY,US,PREMIUM,client230@mail.com,2020-01-01
+231,Client_231,London,UK,PREMIUM,client231@mail.com,2020-01-01
+232,Client_232,Sfax,Tunisie,PREMIUM,client232@mail.com,2020-01-01
+233,Client_233,TUNIS,Tunisia,vip,client233@mail.com,2020-01-01
+234,Client_234,Paris,France,standard,client234@mail.com,2020-01-01
+235,Client_235,Sousse,Tunisia,standard,client235@mail.com,2020-01-01
+236,Client_236,Tunis,Tunisia,PREMIUM,client236@mail.com,2020-01-01
+237,Client_237,Sfax,Tunisie,,client237@mail.com,2020-01-01
+238,Client_238,TUNIS,Tunisia,vip,client238@mail.com,2020-01-01
+239,Client_239,Tunis,Tunisia,vip,client239@mail.com,2020-01-01
+240,Client_240,Casa,Maroc,standard,client240@mail.com,2020-01-01
+241,Client_241,Sfax,Tunisie,VIP ,client241@mail.com,2020-01-01
+242,Client_242,SFAX,TN,VIP,client242@mail.com,2020-01-01
+243,Client_243,TUNIS,Tunisia,VIP ,client243@mail.com,2020-01-01
+244,Client_244,tunis,Tunisie,VIP,client244@mail.com,2020-01-01
+245,Client_245,New York,USA,,client245@mail.com,2020-01-01
+246,Client_246,sfax,Tunisia,Standard,client246@mail.com,2020-01-01
+247,Client_247,TUNIS,Tunisia,VIP ,client247@mail.com,2020-01-01
+248,Client_248,Casablanca,Morocco,VIP ,client248@mail.com,2020-01-01
+249,Client_249,tunis,Tunisie,VIP ,client249@mail.com,2020-01-01
+250,Client_250,Casa,Maroc,PREMIUM,client250@mail.com,2020-01-01
+251,Client_251,SFAX,TN,Standard,client251@mail.com,2020-01-01
+252,Client_252,Casa,Maroc,Premium,client252@mail.com,2020-01-01
+253,Client_253,New York,USA,Standard,client253@mail.com,2020-01-01
+254,Client_254,New York,USA,VIP,client254@mail.com,2020-01-01
+255,Client_255,Sousse,Tunisia,VIP,client255@mail.com,2020-01-01
+256,Client_256,Paris,France,Premium,client256@mail.com,2020-01-01
+257,Client_257,sfax,Tunisia,VIP ,client257@mail.com,2020-01-01
+258,Client_258,SFAX,TN,standard,client258@mail.com,2020-01-01
+259,Client_259,New York,USA,,client259@mail.com,2020-01-01
+260,Client_260,New York,USA,Premium,client260@mail.com,2020-01-01
+261,Client_261,tunis,Tunisie,VIP,client261@mail.com,2020-01-01
+262,Client_262,Sousse,Tunisia,standard,client262@mail.com,2020-01-01
+263,Client_263,NY,US,Standard,client263@mail.com,2020-01-01
+264,Client_264,SFAX,TN,VIP,client264@mail.com,2020-01-01
+265,Client_265,Tuniss,Tunisia,standard,client265@mail.com,2020-01-01
+266,Client_266,Tuniss,Tunisia,VIP,client266@mail.com,2020-01-01
+267,Client_267,Sousse,Tunisia,VIP ,client267@mail.com,2020-01-01
+268,Client_268,Casablanca,Morocco,VIP ,client268@mail.com,2020-01-01
+269,Client_269,Casablanca,Morocco,vip,client269@mail.com,2020-01-01
+270,Client_270,TUNIS,Tunisia,,client270@mail.com,2020-01-01
+271,Client_271,Casa,Maroc,vip,client271@mail.com,2020-01-01
+272,Client_272,tunis,Tunisie,Standard,client272@mail.com,2020-01-01
+273,Client_273,SFAX,TN,,client273@mail.com,2020-01-01
+274,Client_274,sfax,Tunisia,Premium,client274@mail.com,2020-01-01
+275,Client_275,Paris,France,Standard,client275@mail.com,2020-01-01
+276,Client_276,Casa,Maroc,PREMIUM,client276@mail.com,2020-01-01
+277,Client_277,London,UK,PREMIUM,client277@mail.com,2020-01-01
+278,Client_278,New York,USA,Standard,client278@mail.com,2020-01-01
+279,Client_279,sfax,Tunisia,VIP,client279@mail.com,2020-01-01
+280,Client_280,Tuniss,Tunisia,Standard,client280@mail.com,2020-01-01
+281,Client_281,sfax,Tunisia,,client281@mail.com,2020-01-01
+282,Client_282,sfax,Tunisia,Premium,client282@mail.com,2020-01-01
+283,Client_283,NY,US,standard,client283@mail.com,2020-01-01
+284,Client_284,Tunis,Tunisia,VIP ,client284@mail.com,2020-01-01
+285,Client_285,Sfax,Tunisie,vip,client285@mail.com,2020-01-01
+286,Client_286,NY,US,vip,client286@mail.com,2020-01-01
+287,Client_287,Sfax,Tunisie,,client287@mail.com,2020-01-01
+288,Client_288,Tuniss,Tunisia,PREMIUM,client288@mail.com,2020-01-01
+289,Client_289,London,UK,VIP ,client289@mail.com,2020-01-01
+290,Client_290,Tuniss,Tunisia,PREMIUM,client290@mail.com,2020-01-01
+291,Client_291,Casa,Maroc,Premium,client291@mail.com,2020-01-01
+292,Client_292,SFAX,TN,VIP ,client292@mail.com,2020-01-01
+293,Client_293,Tuniss,Tunisia,VIP ,client293@mail.com,2020-01-01
+294,Client_294,London,UK,Standard,client294@mail.com,2020-01-01
+295,Client_295,NY,US,Standard,client295@mail.com,2020-01-01
+296,Client_296,Casablanca,Morocco,Premium,client296@mail.com,2020-01-01
+297,Client_297,Tunis,Tunisia,VIP ,client297@mail.com,2020-01-01
+298,Client_298,Casa,Maroc,Premium,client298@mail.com,2020-01-01
+299,Client_299,NY,US,Standard,client299@mail.com,2020-01-01
+300,Client_300,SFAX,TN,Standard,client300@mail.com,2020-01-01
+301,Client_301,Sfax,Tunisie,Standard,client301@mail.com,2020-01-01
+302,Client_302,Sfax,Tunisie,PREMIUM,client302@mail.com,2020-01-01
+303,Client_303,SFAX,TN,,client303@mail.com,2020-01-01
+304,Client_304,Paris,France,vip,client304@mail.com,2020-01-01
+305,Client_305,Sfax,Tunisie,VIP,client305@mail.com,2020-01-01
+306,Client_306,New York,USA,Standard,client306@mail.com,2020-01-01
+307,Client_307,Tunis,Tunisia,,client307@mail.com,2020-01-01
+308,Client_308,tunis,Tunisie,VIP ,client308@mail.com,2020-01-01
+309,Client_309,Casablanca,Morocco,PREMIUM,client309@mail.com,2020-01-01
+310,Client_310,Paris,France,VIP ,client310@mail.com,2020-01-01
+311,Client_311,London,UK,standard,client311@mail.com,2020-01-01
+312,Client_312,Tunis,Tunisia,VIP ,client312@mail.com,2020-01-01
+313,Client_313,London,UK,,client313@mail.com,2020-01-01
+314,Client_314,Casa,Maroc,standard,client314@mail.com,2020-01-01
+315,Client_315,sfax,Tunisia,standard,client315@mail.com,2020-01-01
+316,Client_316,SFAX,TN,Premium,client316@mail.com,2020-01-01
+317,Client_317,NY,US,Standard,client317@mail.com,2020-01-01
+318,Client_318,TUNIS,Tunisia,standard,client318@mail.com,2020-01-01
+319,Client_319,sfax,Tunisia,VIP,client319@mail.com,2020-01-01
+320,Client_320,London,UK,PREMIUM,client320@mail.com,2020-01-01
+321,Client_321,NY,US,standard,client321@mail.com,2020-01-01
+322,Client_322,Casa,Maroc,VIP,client322@mail.com,2020-01-01
+323,Client_323,Casablanca,Morocco,PREMIUM,client323@mail.com,2020-01-01
+324,Client_324,Casablanca,Morocco,vip,client324@mail.com,2020-01-01
+325,Client_325,Sfax,Tunisie,vip,client325@mail.com,2020-01-01
+326,Client_326,New York,USA,Standard,client326@mail.com,2020-01-01
+327,Client_327,Sfax,Tunisie,,client327@mail.com,2020-01-01
+328,Client_328,Tuniss,Tunisia,VIP,client328@mail.com,2020-01-01
+329,Client_329,Casablanca,Morocco,PREMIUM,client329@mail.com,2020-01-01
+330,Client_330,Sfax,Tunisie,,client330@mail.com,2020-01-01
+331,Client_331,New York,USA,Standard,client331@mail.com,2020-01-01
+332,Client_332,sfax,Tunisia,standard,client332@mail.com,2020-01-01
+333,Client_333,Tuniss,Tunisia,Standard,client333@mail.com,2020-01-01
+334,Client_334,Tuniss,Tunisia,,client334@mail.com,2020-01-01
+335,Client_335,New York,USA,Standard,client335@mail.com,2020-01-01
+336,Client_336,TUNIS,Tunisia,Standard,client336@mail.com,2020-01-01
+337,Client_337,Tunis,Tunisia,VIP ,client337@mail.com,2020-01-01
+338,Client_338,Sfax,Tunisie,standard,client338@mail.com,2020-01-01
+339,Client_339,Tuniss,Tunisia,VIP ,client339@mail.com,2020-01-01
+340,Client_340,Sousse,Tunisia,VIP ,client340@mail.com,2020-01-01
+341,Client_341,SFAX,TN,Standard,client341@mail.com,2020-01-01
+342,Client_342,Tunis,Tunisia,vip,client342@mail.com,2020-01-01
+343,Client_343,New-York,United States,vip,client343@mail.com,2020-01-01
+344,Client_344,Sousse,Tunisia,vip,client344@mail.com,2020-01-01
+345,Client_345,tunis,Tunisie,Premium,client345@mail.com,2020-01-01
+346,Client_346,NY,US,VIP,client346@mail.com,2020-01-01
+347,Client_347,Tunis,Tunisia,standard,client347@mail.com,2020-01-01
+348,Client_348,TUNIS,Tunisia,Premium,client348@mail.com,2020-01-01
+349,Client_349,Sfax,Tunisie,vip,client349@mail.com,2020-01-01
+350,Client_350,TUNIS,Tunisia,VIP,client350@mail.com,2020-01-01
+351,Client_351,Tunis,Tunisia,VIP ,client351@mail.com,2020-01-01
+352,Client_352,New York,USA,Premium,client352@mail.com,2020-01-01
+353,Client_353,NY,US,standard,client353@mail.com,2020-01-01
+354,Client_354,London,UK,vip,client354@mail.com,2020-01-01
+355,Client_355,Casa,Maroc,PREMIUM,client355@mail.com,2020-01-01
+356,Client_356,tunis,Tunisie,standard,client356@mail.com,2020-01-01
+357,Client_357,TUNIS,Tunisia,Standard,client357@mail.com,2020-01-01
+358,Client_358,TUNIS,Tunisia,,client358@mail.com,2020-01-01
+359,Client_359,Tunis,Tunisia,Standard,client359@mail.com,2020-01-01
+360,Client_360,Sousse,Tunisia,standard,client360@mail.com,2020-01-01
+361,Client_361,New York,USA,Standard,client361@mail.com,2020-01-01
+362,Client_362,New York,USA,PREMIUM,client362@mail.com,2020-01-01
+363,Client_363,tunis,Tunisie,Premium,client363@mail.com,2020-01-01
+364,Client_364,Paris,France,,client364@mail.com,2020-01-01
+365,Client_365,Tuniss,Tunisia,Standard,client365@mail.com,2020-01-01
+366,Client_366,Sfax,Tunisie,Standard,client366@mail.com,2020-01-01
+367,Client_367,London,UK,Premium,client367@mail.com,2020-01-01
+368,Client_368,London,UK,VIP ,client368@mail.com,2020-01-01
+369,Client_369,Tuniss,Tunisia,VIP,client369@mail.com,2020-01-01
+370,Client_370,Sfax,Tunisie,standard,client370@mail.com,2020-01-01
+371,Client_371,Paris,France,vip,client371@mail.com,2020-01-01
+372,Client_372,New York,USA,standard,client372@mail.com,2020-01-01
+373,Client_373,Paris,France,VIP ,client373@mail.com,2020-01-01
+374,Client_374,TUNIS,Tunisia,VIP,client374@mail.com,2020-01-01
+375,Client_375,TUNIS,Tunisia,VIP ,client375@mail.com,2020-01-01
+376,Client_376,Tuniss,Tunisia,Standard,client376@mail.com,2020-01-01
+377,Client_377,Tunis,Tunisia,,client377@mail.com,2020-01-01
+378,Client_378,Sousse,Tunisia,,client378@mail.com,2020-01-01
+379,Client_379,Casablanca,Morocco,VIP ,client379@mail.com,2020-01-01
+380,Client_380,Sfax,Tunisie,vip,client380@mail.com,2020-01-01
+381,Client_381,Tunis,Tunisia,,client381@mail.com,2020-01-01
+382,Client_382,London,UK,,client382@mail.com,2020-01-01
+383,Client_383,Paris,France,Premium,client383@mail.com,2020-01-01
+384,Client_384,Paris,France,PREMIUM,client384@mail.com,2020-01-01
+385,Client_385,Tunis,Tunisia,VIP,client385@mail.com,2020-01-01
+386,Client_386,Casablanca,Morocco,vip,client386@mail.com,2020-01-01
+387,Client_387,Paris,France,PREMIUM,client387@mail.com,2020-01-01
+388,Client_388,London,UK,Premium,client388@mail.com,2020-01-01
+389,Client_389,TUNIS,Tunisia,VIP,client389@mail.com,2020-01-01
+390,Client_390,Tuniss,Tunisia,vip,client390@mail.com,2020-01-01
+391,Client_391,London,UK,VIP,client391@mail.com,2020-01-01
+392,Client_392,TUNIS,Tunisia,vip,client392@mail.com,2020-01-01
+393,Client_393,Paris,France,,client393@mail.com,2020-01-01
+394,Client_394,NY,US,PREMIUM,client394@mail.com,2020-01-01
+395,Client_395,Casa,Maroc,VIP ,client395@mail.com,2020-01-01
+396,Client_396,Tuniss,Tunisia,Premium,client396@mail.com,2020-01-01
+397,Client_397,New York,USA,,client397@mail.com,2020-01-01
+398,Client_398,Sfax,Tunisie,standard,client398@mail.com,2020-01-01
+399,Client_399,TUNIS,Tunisia,vip,client399@mail.com,2020-01-01
+400,Client_400,Paris,France,vip,client400@mail.com,2020-01-01
+401,Client_401,New-York,United States,standard,client401@mail.com,2020-01-01
+402,Client_402,Tuniss,Tunisia,standard,client402@mail.com,2020-01-01
+403,Client_403,SFAX,TN,VIP ,client403@mail.com,2020-01-01
+404,Client_404,Paris,France,,client404@mail.com,2020-01-01
+405,Client_405,London,UK,standard,client405@mail.com,2020-01-01
+406,Client_406,New York,USA,Standard,client406@mail.com,2020-01-01
+407,Client_407,SFAX,TN,PREMIUM,client407@mail.com,2020-01-01
+408,Client_408,Casa,Maroc,Standard,client408@mail.com,2020-01-01
+409,Client_409,Sfax,Tunisie,Premium,client409@mail.com,2020-01-01
+410,Client_410,SFAX,TN,standard,client410@mail.com,2020-01-01
+411,Client_411,New-York,United States,Premium,client411@mail.com,2020-01-01
+412,Client_412,tunis,Tunisie,,client412@mail.com,2020-01-01
+413,Client_413,NY,US,VIP,client413@mail.com,2020-01-01
+414,Client_414,New York,USA,Standard,client414@mail.com,2020-01-01
+415,Client_415,NY,US,VIP,client415@mail.com,2020-01-01
+416,Client_416,London,UK,PREMIUM,client416@mail.com,2020-01-01
+417,Client_417,SFAX,TN,PREMIUM,client417@mail.com,2020-01-01
+418,Client_418,London,UK,VIP ,client418@mail.com,2020-01-01
+419,Client_419,New York,USA,VIP,client419@mail.com,2020-01-01
+420,Client_420,tunis,Tunisie,Premium,client420@mail.com,2020-01-01
+421,Client_421,New York,USA,Standard,client421@mail.com,2020-01-01
+422,Client_422,Sfax,Tunisie,standard,client422@mail.com,2020-01-01
+423,Client_423,Sfax,Tunisie,PREMIUM,client423@mail.com,2020-01-01
+424,Client_424,TUNIS,Tunisia,VIP ,client424@mail.com,2020-01-01
+425,Client_425,London,UK,VIP,client425@mail.com,2020-01-01
+426,Client_426,sfax,Tunisia,vip,client426@mail.com,2020-01-01
+427,Client_427,Tunis,Tunisia,,client427@mail.com,2020-01-01
+428,Client_428,SFAX,TN,VIP,client428@mail.com,2020-01-01
+429,Client_429,London,UK,vip,client429@mail.com,2020-01-01
+430,Client_430,Tuniss,Tunisia,PREMIUM,client430@mail.com,2020-01-01
+431,Client_431,NY,US,,client431@mail.com,2020-01-01
+432,Client_432,TUNIS,Tunisia,standard,client432@mail.com,2020-01-01
+433,Client_433,NY,US,PREMIUM,client433@mail.com,2020-01-01
+434,Client_434,SFAX,TN,Premium,client434@mail.com,2020-01-01
+435,Client_435,New York,USA,Standard,client435@mail.com,2020-01-01
+436,Client_436,TUNIS,Tunisia,,client436@mail.com,2020-01-01
+437,Client_437,Casablanca,Morocco,Premium,client437@mail.com,2020-01-01
+438,Client_438,London,UK,standard,client438@mail.com,2020-01-01
+439,Client_439,tunis,Tunisie,vip,client439@mail.com,2020-01-01
+440,Client_440,Casablanca,Morocco,Standard,client440@mail.com,2020-01-01
+441,Client_441,Tuniss,Tunisia,vip,client441@mail.com,2020-01-01
+442,Client_442,Sousse,Tunisia,standard,client442@mail.com,2020-01-01
+443,Client_443,Casa,Maroc,VIP,client443@mail.com,2020-01-01
+444,Client_444,SFAX,TN,VIP,client444@mail.com,2020-01-01
+445,Client_445,TUNIS,Tunisia,standard,client445@mail.com,2020-01-01
+446,Client_446,NY,US,PREMIUM,client446@mail.com,2020-01-01
+447,Client_447,Paris,France,,client447@mail.com,2020-01-01
+448,Client_448,NY,US,VIP,client448@mail.com,2020-01-01
+449,Client_449,Paris,France,VIP ,client449@mail.com,2020-01-01
+450,Client_450,Tunis,Tunisia,PREMIUM,client450@mail.com,2020-01-01
+451,Client_451,Sfax,Tunisie,PREMIUM,client451@mail.com,2020-01-01
+452,Client_452,New York,USA,vip,client452@mail.com,2020-01-01
+453,Client_453,London,UK,VIP ,client453@mail.com,2020-01-01
+454,Client_454,London,UK,standard,client454@mail.com,2020-01-01
+455,Client_455,Casa,Maroc,standard,client455@mail.com,2020-01-01
+456,Client_456,sfax,Tunisia,standard,client456@mail.com,2020-01-01
+457,Client_457,New-York,United States,vip,client457@mail.com,2020-01-01
+458,Client_458,Sfax,Tunisie,vip,client458@mail.com,2020-01-01
+459,Client_459,TUNIS,Tunisia,Premium,client459@mail.com,2020-01-01
+460,Client_460,Tuniss,Tunisia,VIP,client460@mail.com,2020-01-01
+461,Client_461,tunis,Tunisie,,client461@mail.com,2020-01-01
+462,Client_462,Paris,France,VIP,client462@mail.com,2020-01-01
+463,Client_463,Casablanca,Morocco,,client463@mail.com,2020-01-01
+464,Client_464,Casa,Maroc,VIP,client464@mail.com,2020-01-01
+465,Client_465,Sfax,Tunisie,PREMIUM,client465@mail.com,2020-01-01
+466,Client_466,sfax,Tunisia,Premium,client466@mail.com,2020-01-01
+467,Client_467,SFAX,TN,VIP,client467@mail.com,2020-01-01
+468,Client_468,New-York,United States,vip,client468@mail.com,2020-01-01
+469,Client_469,New York,USA,VIP ,client469@mail.com,2020-01-01
+470,Client_470,Sousse,Tunisia,PREMIUM,client470@mail.com,2020-01-01
+471,Client_471,NY,US,VIP ,client471@mail.com,2020-01-01
+472,Client_472,NY,US,standard,client472@mail.com,2020-01-01
+473,Client_473,Sousse,Tunisia,Standard,client473@mail.com,2020-01-01
+474,Client_474,NY,US,vip,client474@mail.com,2020-01-01
+475,Client_475,New York,USA,VIP ,client475@mail.com,2020-01-01
+476,Client_476,New York,USA,vip,client476@mail.com,2020-01-01
+477,Client_477,tunis,Tunisie,vip,client477@mail.com,2020-01-01
+478,Client_478,NY,US,standard,client478@mail.com,2020-01-01
+479,Client_479,Paris,France,vip,client479@mail.com,2020-01-01
+480,Client_480,New-York,United States,PREMIUM,client480@mail.com,2020-01-01
+481,Client_481,Casa,Maroc,VIP,client481@mail.com,2020-01-01
+482,Client_482,Paris,France,VIP,client482@mail.com,2020-01-01
+483,Client_483,Sfax,Tunisie,vip,client483@mail.com,2020-01-01
+484,Client_484,London,UK,vip,client484@mail.com,2020-01-01
+485,Client_485,London,UK,standard,client485@mail.com,2020-01-01
+486,Client_486,Casablanca,Morocco,Premium,client486@mail.com,2020-01-01
+487,Client_487,London,UK,PREMIUM,client487@mail.com,2020-01-01
+488,Client_488,tunis,Tunisie,Premium,client488@mail.com,2020-01-01
+489,Client_489,Sfax,Tunisie,,client489@mail.com,2020-01-01
+490,Client_490,Paris,France,Standard,client490@mail.com,2020-01-01
+491,Client_491,New York,USA,VIP ,client491@mail.com,2020-01-01
+492,Client_492,Casablanca,Morocco,Standard,client492@mail.com,2020-01-01
+493,Client_493,New-York,United States,standard,client493@mail.com,2020-01-01
+494,Client_494,Sfax,Tunisie,,client494@mail.com,2020-01-01
+495,Client_495,Sousse,Tunisia,VIP,client495@mail.com,2020-01-01
+496,Client_496,sfax,Tunisia,VIP,client496@mail.com,2020-01-01
+497,Client_497,tunis,Tunisie,VIP ,client497@mail.com,2020-01-01
+498,Client_498,Casa,Maroc,VIP,client498@mail.com,2020-01-01
+499,Client_499,New-York,United States,standard,client499@mail.com,2020-01-01
+500,Client_500,New York,USA,,client500@mail.com,2020-01-01
+217,Client_217,sfax,Tunisia,PREMIUM,client217@mail.com,2020-01-01
+342,Client_342,Tunis,Tunisia,vip,client342@mail.com,2020-01-01
+315,Client_315,sfax,Tunisia,standard,client315@mail.com,2020-01-01
+283,Client_283,NY,US,standard,client283@mail.com,2020-01-01
+177,Client_177,tunis,Tunisie,,client177@mail.com,2020-01-01
+461,Client_461,tunis,Tunisie,,client461@mail.com,2020-01-01
+417,Client_417,SFAX,TN,PREMIUM,client417@mail.com,2020-01-01
+98,Client_98,NY,US,standard,client98@mail.com,2020-01-01
+105,Client_105,Casa,Maroc,Premium,client105@mail.com,2020-01-01
+99,Client_99,TUNIS,Tunisia,,client99@mail.com,2020-01-01
+385,Client_385,Tunis,Tunisia,VIP,client385@mail.com,2020-01-01
+405,Client_405,London,UK,standard,client405@mail.com,2020-01-01
+496,Client_496,sfax,Tunisia,VIP,client496@mail.com,2020-01-01
+476,Client_476,New York,USA,vip,client476@mail.com,2020-01-01
+437,Client_437,Casablanca,Morocco,Premium,client437@mail.com,2020-01-01
+23,Client_23,Casa,Maroc,PREMIUM,client23@mail.com,2020-01-01
+458,Client_458,Sfax,Tunisie,vip,client458@mail.com,2020-01-01
+83,Client_83,SFAX,TN,,client83@mail.com,2020-01-01
+145,Client_145,NY,US,PREMIUM,client145@mail.com,2020-01-01
+85,Client_85,Sfax,Tunisie,Premium,client85@mail.com,2020-01-01
+78,Client_78,New York,USA,VIP,client78@mail.com,2020-01-01
+457,Client_457,New-York,United States,vip,client457@mail.com,2020-01-01
+1,Client_1,SFAX,TN,vip,client1@mail.com,2020-01-01
+51,Client_51,NY,US,Standard,client51@mail.com,2020-01-01
+446,Client_446,NY,US,PREMIUM,client446@mail.com,2020-01-01
+449,Client_449,Paris,France,VIP ,client449@mail.com,2020-01-01
+488,Client_488,tunis,Tunisie,Premium,client488@mail.com,2020-01-01
+34,Client_34,Casablanca,Morocco,Standard,client34@mail.com,2020-01-01
+348,Client_348,TUNIS,Tunisia,Premium,client348@mail.com,2020-01-01
+95,Client_95,New-York,United States,VIP,client95@mail.com,2020-01-01
+,INCONNU,,,,,
+,INCONNU,,,,,
+,INCONNU,,,,,
+,INCONNU,,,,,
+,INCONNU,,,,,
+,INCONNU,,,,,
+,INCONNU,,,,,
+,INCONNU,,,,,
+,INCONNU,,,,,
+,INCONNU,,,,,
+1,Client_1,Sfax,Tunisia,VIP,client1@mail.com,2023-01-15
+2,Client_2,Paris,France,Premium,client2@mail.com,2024-06-01

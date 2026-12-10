@@ -1,0 +1,333 @@
+/******** QUERY *********/
+SET client_min_messages = warning;
+/************************/
+
+SET
+/******** QUERY *********/
+SET max_parallel_workers_per_gather = 0;
+/************************/
+
+SET
+/******** QUERY *********/
+CREATE SCHEMA IF NOT EXISTS bench;
+/************************/
+
+CREATE SCHEMA
+/******** QUERY *********/
+DROP TABLE IF EXISTS bench.fact_ventes, bench.fact_ventes_part CASCADE;
+/************************/
+
+DROP TABLE
+/******** QUERY *********/
+CREATE TABLE IF NOT EXISTS bench.resultats (
+    run_at     TIMESTAMP NOT NULL DEFAULT NOW(),
+    requete    TEXT NOT NULL,
+    scenario   TEXT NOT NULL,
+    plan       TEXT NOT NULL,
+    temps_ms   NUMERIC NOT NULL
+);
+/************************/
+
+CREATE TABLE
+/******** QUERY *********/
+TRUNCATE bench.resultats;
+/************************/
+
+TRUNCATE TABLE
+/******** QUERY *********/
+DROP FUNCTION IF EXISTS bench.mesurer(TEXT, TEXT, TEXT, INT);
+/************************/
+
+DROP FUNCTION
+/******** QUERY *********/
+CREATE OR REPLACE PROCEDURE bench.mesurer(p_requete TEXT, p_scenario TEXT, p_sql TEXT, p_n INT DEFAULT 5)
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_plan JSON;
+    v_ms   NUMERIC;
+    v_best NUMERIC;
+    v_node TEXT;
+BEGIN
+    FOR i IN 1..p_n LOOP
+        EXECUTE 'EXPLAIN (ANALYZE, FORMAT JSON) ' || p_sql INTO v_plan;
+        v_ms := (v_plan -> 0 ->> 'Execution Time')::numeric;
+        IF v_best IS NULL OR v_ms < v_best THEN
+            v_best := v_ms;
+            -- nœuds du plan qui lisent réellement une table (Seq Scan, Index Scan, ...)
+            SELECT string_agg(DISTINCT t #>> '{}', ' + ')
+            INTO v_node
+            FROM jsonb_path_query(v_plan::jsonb, 'lax $.**."Node Type"') AS t
+            WHERE t #>> '{}' ~ 'Scan';
+        END IF;
+    END LOOP;
+    INSERT INTO bench.resultats (requete, scenario, plan, temps_ms)
+    VALUES (p_requete, p_scenario, v_node, round(v_best, 2));
+END $$;
+/************************/
+
+CREATE PROCEDURE
+/******** QUERY *********/
+CREATE TABLE bench.fact_ventes AS
+SELECT f.vente_id + k * 100000 AS vente_id, f.client_key, f.produit_key, f.date_key, f.annee,
+       f.quantite, f.montant_tnd, f.montant_eur, f.type_vente
+FROM gold.fact_ventes f
+CROSS JOIN generate_series(0, 149) AS k;
+/************************/
+
+SELECT 1014750
+/******** QUERY *********/
+ANALYZE bench.fact_ventes;
+/************************/
+
+ANALYZE
+/******** QUERY *********/
+SELECT count(*) AS lignes_bench, pg_size_pretty(pg_total_relation_size('bench.fact_ventes')) AS taille
+FROM bench.fact_ventes;
+/************************/
+
+ lignes_bench | taille 
+--------------+--------
+      1014750 | 75 MB
+(1 row)
+
+/******** QUERY *********/
+EXPLAIN (ANALYZE, BUFFERS) SELECT count(*), sum(montant_tnd) FROM bench.fact_ventes WHERE date_key = 20240315;
+/************************/
+
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=22226.59..22226.60 rows=1 width=40) (actual time=68.022..68.023 rows=1.00 loops=1)
+   Buffers: shared hit=2398 read=7138
+   ->  Seq Scan on fact_ventes  (cost=0.00..22220.38 rows=1242 width=6) (actual time=2.079..67.806 rows=750.00 loops=1)
+         Filter: (date_key = 20240315)
+         Rows Removed by Filter: 1014000
+         Buffers: shared hit=2398 read=7138
+ Planning:
+   Buffers: shared hit=20
+ Planning Time: 0.110 ms
+ Execution Time: 68.050 ms
+(10 rows)
+
+/******** QUERY *********/
+CALL bench.mesurer('Q1 ventes d''une journée', '1. sans index', 'SELECT count(*), sum(montant_tnd) FROM bench.fact_ventes WHERE date_key = 20240315');
+/************************/
+
+CALL
+/******** QUERY *********/
+EXPLAIN (ANALYZE, BUFFERS) SELECT count(*), sum(montant_tnd) FROM bench.fact_ventes WHERE client_key = 42;
+/************************/
+
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=22229.38..22229.39 rows=1 width=40) (actual time=269.154..269.155 rows=1.00 loops=1)
+   Buffers: shared hit=2962 read=6574
+   ->  Seq Scan on fact_ventes  (cost=0.00..22220.38 rows=1800 width=6) (actual time=0.610..267.416 rows=1500.00 loops=1)
+         Filter: (client_key = 42)
+         Rows Removed by Filter: 1013250
+         Buffers: shared hit=2962 read=6574
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.164 ms
+ Execution Time: 269.196 ms
+(10 rows)
+
+/******** QUERY *********/
+CALL bench.mesurer('Q2 ventes d''un client', '1. sans index', 'SELECT count(*), sum(montant_tnd) FROM bench.fact_ventes WHERE client_key = 42');
+/************************/
+
+CALL
+/******** QUERY *********/
+CREATE INDEX idx_bench_date    ON bench.fact_ventes (date_key);
+/************************/
+
+CREATE INDEX
+/******** QUERY *********/
+CREATE INDEX idx_bench_client  ON bench.fact_ventes (client_key);
+/************************/
+
+CREATE INDEX
+/******** QUERY *********/
+CREATE INDEX idx_bench_produit ON bench.fact_ventes (produit_key);
+/************************/
+
+CREATE INDEX
+/******** QUERY *********/
+ANALYZE bench.fact_ventes;
+/************************/
+
+ANALYZE
+/******** QUERY *********/
+EXPLAIN (ANALYZE, BUFFERS) SELECT count(*), sum(montant_tnd) FROM bench.fact_ventes WHERE date_key = 20240315;
+/************************/
+
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=3480.60..3480.61 rows=1 width=40) (actual time=27.571..27.574 rows=1.00 loops=1)
+   Buffers: shared hit=282 read=332
+   ->  Bitmap Heap Scan on fact_ventes  (cost=18.04..3474.39 rows=1241 width=6) (actual time=0.558..26.517 rows=750.00 loops=1)
+         Recheck Cond: (date_key = 20240315)
+         Heap Blocks: exact=611
+         Buffers: shared hit=282 read=332
+         ->  Bitmap Index Scan on idx_bench_date  (cost=0.00..17.73 rows=1241 width=0) (actual time=0.275..0.276 rows=750.00 loops=1)
+               Index Cond: (date_key = 20240315)
+               Index Searches: 1
+               Buffers: shared read=3
+ Planning:
+   Buffers: shared hit=12 read=3
+ Planning Time: 0.410 ms
+ Execution Time: 27.632 ms
+(14 rows)
+
+/******** QUERY *********/
+CALL bench.mesurer('Q1 ventes d''une journée', '2. avec index', 'SELECT count(*), sum(montant_tnd) FROM bench.fact_ventes WHERE date_key = 20240315');
+/************************/
+
+CALL
+/******** QUERY *********/
+EXPLAIN (ANALYZE, BUFFERS) SELECT count(*), sum(montant_tnd) FROM bench.fact_ventes WHERE client_key = 42;
+/************************/
+
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=4594.99..4595.00 rows=1 width=40) (actual time=21.188..21.189 rows=1.00 loops=1)
+   Buffers: shared hit=605 read=733
+   ->  Bitmap Heap Scan on fact_ventes  (cost=22.42..4585.96 rows=1806 width=6) (actual time=1.784..20.725 rows=1500.00 loops=1)
+         Recheck Cond: (client_key = 42)
+         Heap Blocks: exact=1334
+         Buffers: shared hit=605 read=733
+         ->  Bitmap Index Scan on idx_bench_client  (cost=0.00..21.97 rows=1806 width=0) (actual time=0.225..0.225 rows=1500.00 loops=1)
+               Index Cond: (client_key = 42)
+               Index Searches: 1
+               Buffers: shared read=4
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.171 ms
+ Execution Time: 21.232 ms
+(14 rows)
+
+/******** QUERY *********/
+CALL bench.mesurer('Q2 ventes d''un client', '2. avec index', 'SELECT count(*), sum(montant_tnd) FROM bench.fact_ventes WHERE client_key = 42');
+/************************/
+
+CALL
+/******** QUERY *********/
+CREATE TABLE bench.fact_ventes_part (LIKE bench.fact_ventes) PARTITION BY RANGE (annee);
+/************************/
+
+CREATE TABLE
+/******** QUERY *********/
+CREATE TABLE bench.fact_ventes_part_2023 PARTITION OF bench.fact_ventes_part FOR VALUES FROM (2023) TO (2024);
+/************************/
+
+CREATE TABLE
+/******** QUERY *********/
+CREATE TABLE bench.fact_ventes_part_2024 PARTITION OF bench.fact_ventes_part FOR VALUES FROM (2024) TO (2025);
+/************************/
+
+CREATE TABLE
+/******** QUERY *********/
+CREATE TABLE bench.fact_ventes_part_def  PARTITION OF bench.fact_ventes_part DEFAULT;
+/************************/
+
+CREATE TABLE
+/******** QUERY *********/
+INSERT INTO bench.fact_ventes_part SELECT * FROM bench.fact_ventes;
+/************************/
+
+INSERT 0 1014750
+/******** QUERY *********/
+ANALYZE bench.fact_ventes_part;
+/************************/
+
+ANALYZE
+/******** QUERY *********/
+EXPLAIN (ANALYZE, BUFFERS) SELECT sum(montant_tnd) FROM bench.fact_ventes WHERE annee = 2024;
+/************************/
+
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=23483.49..23483.50 rows=1 width=32) (actual time=645.172..645.174 rows=1.00 loops=1)
+   Buffers: shared hit=1990 read=7546
+   ->  Seq Scan on fact_ventes  (cost=0.00..22220.38 rows=505244 width=6) (actual time=1.759..470.889 rows=507600.00 loops=1)
+         Filter: (annee = 2024)
+         Rows Removed by Filter: 507150
+         Buffers: shared hit=1990 read=7546
+ Planning:
+   Buffers: shared read=5
+ Planning Time: 1.878 ms
+ Execution Time: 645.220 ms
+(10 rows)
+
+/******** QUERY *********/
+CALL bench.mesurer('Q3 CA d''une année', '2. avec index', 'SELECT sum(montant_tnd) FROM bench.fact_ventes WHERE annee = 2024');
+/************************/
+
+CALL
+/******** QUERY *********/
+EXPLAIN (ANALYZE, BUFFERS) SELECT sum(montant_tnd) FROM bench.fact_ventes_part WHERE annee = 2024;
+/************************/
+
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=12358.00..12358.01 rows=1 width=32) (actual time=290.085..290.086 rows=1.00 loops=1)
+   Buffers: shared hit=4744
+   ->  Seq Scan on fact_ventes_part_2024 fact_ventes_part  (cost=0.00..11089.00 rows=507600 width=6) (actual time=0.018..166.963 rows=507600.00 loops=1)
+         Filter: (annee = 2024)
+         Buffers: shared hit=4744
+ Planning:
+   Buffers: shared hit=33 read=5
+ Planning Time: 5.579 ms
+ Execution Time: 290.237 ms
+(9 rows)
+
+/******** QUERY *********/
+CALL bench.mesurer('Q3 CA d''une année', '3. partitionnée', 'SELECT sum(montant_tnd) FROM bench.fact_ventes_part WHERE annee = 2024');
+/************************/
+
+CALL
+/******** QUERY *********/
+EXPLAIN (ANALYZE, BUFFERS) SELECT count(*), sum(montant_tnd) FROM gold.fact_ventes WHERE date_key = 20240315 AND annee = 2024;
+/************************/
+
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=25.03..25.04 rows=1 width=40) (actual time=2.883..2.884 rows=1.00 loops=1)
+   Buffers: shared hit=1 read=5
+   ->  Bitmap Heap Scan on fact_ventes_2024 fact_ventes  (cost=4.34..24.99 rows=8 width=6) (actual time=1.608..2.864 rows=5.00 loops=1)
+         Recheck Cond: (date_key = 20240315)
+         Filter: (annee = 2024)
+         Heap Blocks: exact=4
+         Buffers: shared hit=1 read=5
+         ->  Bitmap Index Scan on fact_ventes_2024_date_key_idx  (cost=0.00..4.34 rows=8 width=0) (actual time=0.030..0.030 rows=5.00 loops=1)
+               Index Cond: (date_key = 20240315)
+               Index Searches: 1
+               Buffers: shared hit=1 read=1
+ Planning:
+   Buffers: shared hit=2 read=1
+ Planning Time: 0.270 ms
+ Execution Time: 2.909 ms
+(15 rows)
+
+/******** QUERY *********/
+SELECT r.requete, r.scenario, r.plan, r.temps_ms,
+       round(first_value(r.temps_ms) OVER w / NULLIF(r.temps_ms, 0), 1) AS gain_x
+FROM bench.resultats r
+WINDOW w AS (PARTITION BY r.requete ORDER BY r.scenario)
+ORDER BY r.requete, r.scenario;
+/************************/
+
+         requete         |    scenario     |                 plan                 | temps_ms | gain_x 
+-------------------------+-----------------+--------------------------------------+----------+--------
+ Q1 ventes d'une journée | 1. sans index   | Seq Scan                             |   182.50 |    1.0
+ Q1 ventes d'une journée | 2. avec index   | Bitmap Heap Scan + Bitmap Index Scan |     0.47 |  388.3
+ Q2 ventes d'un client   | 1. sans index   | Seq Scan                             |   143.00 |    1.0
+ Q2 ventes d'un client   | 2. avec index   | Bitmap Heap Scan + Bitmap Index Scan |     1.02 |  140.2
+ Q3 CA d'une année       | 2. avec index   | Seq Scan                             |   451.77 |    1.0
+ Q3 CA d'une année       | 3. partitionnée | Seq Scan                             |   153.07 |    3.0
+(6 rows)
+
+/******** QUERY *********/
+DROP TABLE bench.fact_ventes, bench.fact_ventes_part CASCADE;
+/************************/
+
+DROP TABLE

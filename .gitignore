@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets / connexion PostgreSQL (ne jamais committer de mot de passe)
+.env
+pgpass.conf
+*.pgpass
+
+# Power BI : fichiers temporaires et verrous
+~$*
+*.pbix.bak
+
+# Journaux d'exécution du pipeline
+logs/
+*.log
+# ... sauf la sortie du benchmark EXPLAIN ANALYZE, preuve des gains de performance
+!docs/captures/*.log
+
+# Énoncé du TP : document de l'enseignante, non publié (résumé dans le README)
+docs/TP2_enonce.pdf
+
+# Système
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Databricks : état local du bundle
+.databricks/

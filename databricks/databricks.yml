@@ -1,0 +1,32 @@
+# =====================================================================================
+# TP2 Lakehouse e-commerce - version Databricks (Declarative Automation Bundle)
+#
+#   bundle validate  ->  bundle deploy  ->  bundle run tp2_pipeline_job
+#
+# Prérequis (une seule fois) : setup/00_setup.sql exécuté et fichiers déposés dans
+# /Volumes/<catalog>/bronze/landing/ (voir README.md de ce dossier).
+# =====================================================================================
+bundle:
+  name: tp2_lakehouse_ecommerce
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Catalogue Unity Catalog du projet
+    default: tp2_vente_dw
+  seuil_quarantaine:
+    description: Seuil (en %) au-delà duquel le contrôle qualité bloque la publication Gold
+    default: "5"
+  warehouse_id:
+    description: Entrepôt SQL pour le contrôle qualité et le dashboard
+    lookup:
+      warehouse: Serverless Starter Warehouse
+
+targets:
+  # L'espace de travail vient du profil CLI choisi (--profile <nom>) : aucune adresse
+  # d'espace n'est écrite dans le dépôt.
+  dev:
+    mode: development
+    default: true

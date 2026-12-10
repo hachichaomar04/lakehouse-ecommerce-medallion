@@ -1,0 +1,44 @@
+# Job d'orchestration (équivalent de run_pipeline.bat, Partie 6)
+#
+#   bronze_silver  ->  quality_gate  ->  gold
+#
+# Si le taux de quarantaine dépasse le paramètre "seuil", quality_gate échoue et gold
+# n'est pas exécuté : le dashboard garde les dernières données valides.
+resources:
+  jobs:
+    tp2_pipeline_job:
+      name: tp2_pipeline_job
+      performance_target: STANDARD
+      parameters:
+        - name: seuil
+          default: ${var.seuil_quarantaine}
+        - name: catalog
+          default: ${var.catalog}
+      tasks:
+        - task_key: bronze_silver
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.tp2_bronze_silver.id}
+
+        - task_key: quality_gate
+          depends_on:
+            - task_key: bronze_silver
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/sql/quality_gate.sql
+            parameters:
+              seuil: "{{job.parameters.seuil}}"
+              catalog: "{{job.parameters.catalog}}"
+
+        - task_key: gold
+          depends_on:
+            - task_key: quality_gate
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.tp2_gold.id}
+
+        - task_key: refresh_dashboard
+          depends_on:
+            - task_key: gold
+          dashboard_task:
+            dashboard_id: ${resources.dashboards.tp2_ventes_dashboard.id}
+            warehouse_id: ${var.warehouse_id}

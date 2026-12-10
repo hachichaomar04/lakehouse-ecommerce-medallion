@@ -1,0 +1,1486 @@
+{
+  "datasets": [
+    {
+      "name": "ds_ventes",
+      "displayName": "Ventes (étoile dénormalisée)",
+      "queryLines": [
+        "SELECT f.vente_id, f.montant_tnd, f.montant_eur, f.quantite, f.type_vente, f.source,\n",
+        "       CASE WHEN f.type_vente = 'RETOUR' THEN 1 ELSE 0 END AS est_retour,\n",
+        "       CASE WHEN f.type_vente = 'RETOUR' THEN -f.montant_tnd ELSE 0 END AS montant_retourne,\n",
+        "       t.date, CAST(t.annee AS STRING) AS annee, t.is_ramadan,\n",
+        "       c.nom AS client, c.pays, c.ville, c.segment,\n",
+        "       p.nom_produit, p.categorie\n",
+        "FROM fact_ventes f\n",
+        "JOIN dim_temps t    ON t.date_key = f.date_key\n",
+        "JOIN dim_clients c  ON c.client_key = f.client_key\n",
+        "JOIN dim_produits p ON p.produit_key = f.produit_key\n"
+      ],
+      "columns": [
+        {
+          "displayName": "CA Total",
+          "description": "Somme des montants en TND, nette des retours",
+          "expression": "SUM(`montant_tnd`)"
+        },
+        {
+          "displayName": "Panier Moyen",
+          "description": "CA Total / nombre de lignes de vente",
+          "expression": "SUM(`montant_tnd`) / COUNT(`vente_id`)"
+        },
+        {
+          "displayName": "Taux Retour",
+          "description": "Part des lignes de type RETOUR",
+          "expression": "SUM(`est_retour`) * 1.0 / COUNT(`vente_id`)"
+        },
+        {
+          "displayName": "Nb Retours",
+          "description": "Nombre de lignes de retour",
+          "expression": "SUM(`est_retour`)"
+        },
+        {
+          "displayName": "Montant Retourne",
+          "description": "Montant des retours en TND (positif)",
+          "expression": "SUM(`montant_retourne`)"
+        }
+      ]
+    },
+    {
+      "name": "ds_annuel",
+      "displayName": "CA par année et croissance",
+      "queryLines": [
+        "WITH a AS (\n",
+        "  SELECT t.annee, SUM(f.montant_tnd) AS ca\n",
+        "  FROM fact_ventes f JOIN dim_temps t ON t.date_key = f.date_key\n",
+        "  GROUP BY t.annee\n",
+        ")\n",
+        "SELECT CAST(annee AS STRING) AS annee, ca,\n",
+        "       LAG(ca) OVER (ORDER BY annee) AS ca_annee_precedente,\n",
+        "       (ca - LAG(ca) OVER (ORDER BY annee)) / LAG(ca) OVER (ORDER BY annee) AS croissance\n",
+        "FROM a\n",
+        "ORDER BY annee\n"
+      ]
+    },
+    {
+      "name": "ds_croissance",
+      "displayName": "Croissance de la dernière année",
+      "queryLines": [
+        "WITH a AS (\n",
+        "  SELECT t.annee, SUM(f.montant_tnd) AS ca\n",
+        "  FROM fact_ventes f JOIN dim_temps t ON t.date_key = f.date_key\n",
+        "  GROUP BY t.annee\n",
+        "),\n",
+        "g AS (\n",
+        "  SELECT annee, ca, (ca - LAG(ca) OVER (ORDER BY annee)) / LAG(ca) OVER (ORDER BY annee) AS croissance\n",
+        "  FROM a\n",
+        ")\n",
+        "SELECT annee, croissance FROM g QUALIFY annee = MAX(annee) OVER ()\n"
+      ]
+    },
+    {
+      "name": "ds_cumul",
+      "displayName": "CA mensuel cumulé",
+      "queryLines": [
+        "SELECT DATE_TRUNC('MONTH', t.date) AS mois,\n",
+        "       SUM(f.montant_tnd) AS ca_mois,\n",
+        "       SUM(SUM(f.montant_tnd)) OVER (ORDER BY DATE_TRUNC('MONTH', t.date)) AS ca_cumule\n",
+        "FROM fact_ventes f JOIN dim_temps t ON t.date_key = f.date_key\n",
+        "GROUP BY DATE_TRUNC('MONTH', t.date)\n",
+        "ORDER BY mois\n"
+      ]
+    },
+    {
+      "name": "ds_top_clients",
+      "displayName": "Top 5 clients (RANK sur le CA)",
+      "queryLines": [
+        "WITH ca AS (\n",
+        "  SELECT c.client_id, SUM(f.montant_tnd) AS ca, COUNT(*) AS nb_achats\n",
+        "  FROM fact_ventes f JOIN dim_clients c ON c.client_key = f.client_key\n",
+        "  GROUP BY c.client_id\n",
+        ")\n",
+        "SELECT RANK() OVER (ORDER BY ca.ca DESC) AS rang, cur.nom AS client, cur.pays, cur.ville, cur.segment,\n",
+        "       ca.ca, ca.nb_achats\n",
+        "FROM ca JOIN dim_clients_current cur ON cur.client_id = ca.client_id\n",
+        "QUALIFY rang <= 5\n",
+        "ORDER BY rang\n"
+      ]
+    },
+    {
+      "name": "ds_retours_produits",
+      "displayName": "Produits les plus retournés",
+      "queryLines": [
+        "SELECT p.nom_produit, p.categorie,\n",
+        "       count_if(f.type_vente = 'RETOUR') AS nb_retours,\n",
+        "       -SUM(CASE WHEN f.type_vente = 'RETOUR' THEN f.quantite ELSE 0 END) AS qte_retournee,\n",
+        "       COUNT(*) AS nb_lignes,\n",
+        "       count_if(f.type_vente = 'RETOUR') / COUNT(*) AS taux_retour\n",
+        "FROM fact_ventes f JOIN dim_produits p ON p.produit_key = f.produit_key\n",
+        "GROUP BY p.nom_produit, p.categorie\n",
+        "ORDER BY nb_retours DESC, qte_retournee DESC\n",
+        "LIMIT 10\n"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "ventes",
+      "displayName": "Ventes",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "titre-ventes",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Analyse des ventes e-commerce\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "sous-titre-ventes",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Modèle en étoile `tp2_vente_dw.gold` alimenté par le pipeline Medallion (Bronze → Silver → Gold). Montants en **TND**, nets des retours. Filtres (année, pays, catégorie, segment) dans le panneau de filtres.\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-ca",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "measure(CA Total)",
+                      "expression": "MEASURE(`CA Total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(CA Total)",
+                  "displayName": "CA Total",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "formatTemplate": "{{ @formatted }} TND"
+                }
+              },
+              "frame": {
+                "title": "CA Total",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-panier",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "measure(Panier Moyen)",
+                      "expression": "MEASURE(`Panier Moyen`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Panier Moyen)",
+                  "displayName": "Panier Moyen",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "formatTemplate": "{{ @formatted }} TND"
+                }
+              },
+              "frame": {
+                "title": "Panier Moyen",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-retour",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "measure(Taux Retour)",
+                      "expression": "MEASURE(`Taux Retour`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Taux Retour)",
+                  "displayName": "Taux de Retour",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "Taux de Retour",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-croissance",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_croissance",
+                  "fields": [
+                    {
+                      "name": "croissance",
+                      "expression": "`croissance`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "croissance",
+                  "displayName": "Croissance % (dernière année vs précédente)",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "Croissance % (dernière année vs précédente)",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "ca-pays",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "pays",
+                      "expression": "`pays`"
+                    },
+                    {
+                      "name": "measure(CA Total)",
+                      "expression": "MEASURE(`CA Total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "pays",
+                  "displayName": "Pays",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "value"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(CA Total)",
+                  "displayName": "CA (TND)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "CA par pays",
+                "showTitle": true,
+                "description": "Pays du client au moment de la vente (dimension SCD2).",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "ca-ville",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "ville",
+                      "expression": "`ville`"
+                    },
+                    {
+                      "name": "measure(CA Total)",
+                      "expression": "MEASURE(`CA Total`)"
+                    },
+                    {
+                      "name": "pays",
+                      "expression": "`pays`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "measure(CA Total)",
+                  "displayName": "CA (TND)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "ville",
+                  "displayName": "Ville",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "value"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "pays",
+                  "displayName": "Pays",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "frame": {
+                "title": "CA par ville",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 5,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "ca-categorie",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "categorie",
+                      "expression": "`categorie`"
+                    },
+                    {
+                      "name": "measure(CA Total)",
+                      "expression": "MEASURE(`CA Total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categorie",
+                  "displayName": "Catégorie",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "value"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(CA Total)",
+                  "displayName": "CA (TND)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "CA par catégorie de produit",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "ca-mensuel",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "monthly(date)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `date`)"
+                    },
+                    {
+                      "name": "measure(CA Total)",
+                      "expression": "MEASURE(`CA Total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(date)",
+                  "displayName": "Mois",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(CA Total)",
+                  "displayName": "CA (TND)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "CA mensuel",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 11,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "ca-cumule",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_cumul",
+                  "fields": [
+                    {
+                      "name": "mois",
+                      "expression": "`mois`"
+                    },
+                    {
+                      "name": "ca_cumule",
+                      "expression": "`ca_cumule`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "mois",
+                  "displayName": "Mois",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "ca_cumule",
+                  "displayName": "CA cumulé (TND)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "CA cumulé (toutes ventes)",
+                "showTitle": true,
+                "description": "Équivalent de la mesure DAX « CA Cumulé ».",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 17,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "top-clients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_top_clients",
+                  "fields": [
+                    {
+                      "name": "rang",
+                      "expression": "`rang`"
+                    },
+                    {
+                      "name": "client",
+                      "expression": "`client`"
+                    },
+                    {
+                      "name": "pays",
+                      "expression": "`pays`"
+                    },
+                    {
+                      "name": "ville",
+                      "expression": "`ville`"
+                    },
+                    {
+                      "name": "segment",
+                      "expression": "`segment`"
+                    },
+                    {
+                      "name": "ca",
+                      "expression": "`ca`"
+                    },
+                    {
+                      "name": "nb_achats",
+                      "expression": "`nb_achats`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "rang",
+                    "displayName": "Rang"
+                  },
+                  {
+                    "fieldName": "client",
+                    "displayName": "Client"
+                  },
+                  {
+                    "fieldName": "pays",
+                    "displayName": "Pays"
+                  },
+                  {
+                    "fieldName": "ville",
+                    "displayName": "Ville"
+                  },
+                  {
+                    "fieldName": "segment",
+                    "displayName": "Segment"
+                  },
+                  {
+                    "fieldName": "ca",
+                    "displayName": "CA (TND)",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 2
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "nb_achats",
+                    "displayName": "Achats"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Top 5 clients",
+                "showTitle": true,
+                "description": "Classement RANK() sur le CA, équivalent de la mesure DAX « Top 5 Clients ».",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 22,
+            "width": 7,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "ca-annuel",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_annuel",
+                  "fields": [
+                    {
+                      "name": "annee",
+                      "expression": "`annee`"
+                    },
+                    {
+                      "name": "ca",
+                      "expression": "`ca`"
+                    },
+                    {
+                      "name": "ca_annee_precedente",
+                      "expression": "`ca_annee_precedente`"
+                    },
+                    {
+                      "name": "croissance",
+                      "expression": "`croissance`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "annee",
+                    "displayName": "Année"
+                  },
+                  {
+                    "fieldName": "ca",
+                    "displayName": "CA (TND)",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 2
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "ca_annee_precedente",
+                    "displayName": "CA année précédente",
+                    "format": {
+                      "type": "number",
+                      "decimalPlaces": {
+                        "type": "exact",
+                        "places": 2
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "croissance",
+                    "displayName": "Croissance",
+                    "format": {
+                      "type": "number-percent",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              "frame": {
+                "title": "CA par année et croissance",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 22,
+            "width": 5,
+            "height": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "retours",
+      "displayName": "Analyse des retours",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "titre-retours",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Analyse des retours\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "sous-titre-retours",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Quels produits sont les plus retournés ? Quel segment de clients retourne le plus ?\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-nb-retours",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "measure(Nb Retours)",
+                      "expression": "MEASURE(`Nb Retours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Nb Retours)",
+                  "displayName": "Nombre de retours",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "Nombre de retours",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-montant-retourne",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "measure(Montant Retourne)",
+                      "expression": "MEASURE(`Montant Retourne`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Montant Retourne)",
+                  "displayName": "Montant retourné",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "formatTemplate": "{{ @formatted }} TND"
+                }
+              },
+              "frame": {
+                "title": "Montant retourné",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-taux-retour",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "measure(Taux Retour)",
+                      "expression": "MEASURE(`Taux Retour`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Taux Retour)",
+                  "displayName": "Taux de retour",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "Taux de retour",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "retour-segment",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "segment",
+                      "expression": "`segment`"
+                    },
+                    {
+                      "name": "measure(Taux Retour)",
+                      "expression": "MEASURE(`Taux Retour`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "segment",
+                  "displayName": "Segment",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "value"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Taux Retour)",
+                  "displayName": "Taux de retour",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "title": "Taux de retour par segment",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "retour-categorie",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "categorie",
+                      "expression": "`categorie`"
+                    },
+                    {
+                      "name": "measure(Nb Retours)",
+                      "expression": "MEASURE(`Nb Retours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categorie",
+                  "displayName": "Catégorie",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "value"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Nb Retours)",
+                  "displayName": "Retours",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-plain"
+                  }
+                }
+              },
+              "frame": {
+                "title": "Nombre de retours par catégorie",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 5,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "top-produits-retournes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_retours_produits",
+                  "fields": [
+                    {
+                      "name": "nom_produit",
+                      "expression": "`nom_produit`"
+                    },
+                    {
+                      "name": "categorie",
+                      "expression": "`categorie`"
+                    },
+                    {
+                      "name": "nb_retours",
+                      "expression": "`nb_retours`"
+                    },
+                    {
+                      "name": "qte_retournee",
+                      "expression": "`qte_retournee`"
+                    },
+                    {
+                      "name": "nb_lignes",
+                      "expression": "`nb_lignes`"
+                    },
+                    {
+                      "name": "taux_retour",
+                      "expression": "`taux_retour`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "nom_produit",
+                    "displayName": "Produit"
+                  },
+                  {
+                    "fieldName": "categorie",
+                    "displayName": "Catégorie"
+                  },
+                  {
+                    "fieldName": "nb_retours",
+                    "displayName": "Retours"
+                  },
+                  {
+                    "fieldName": "qte_retournee",
+                    "displayName": "Quantité retournée"
+                  },
+                  {
+                    "fieldName": "nb_lignes",
+                    "displayName": "Lignes de vente"
+                  },
+                  {
+                    "fieldName": "taux_retour",
+                    "displayName": "Taux de retour",
+                    "format": {
+                      "type": "number-percent",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Top 10 des produits les plus retournés",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ]
+    },
+    {
+      "name": "filtres",
+      "displayName": "Filtres",
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "filtre-annee",
+            "queries": [
+              {
+                "name": "f_annee",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "annee",
+                      "expression": "`annee`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "annee",
+                    "queryName": "f_annee",
+                    "displayName": "Année"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Année",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filtre-pays",
+            "queries": [
+              {
+                "name": "f_pays",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "pays",
+                      "expression": "`pays`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "pays",
+                    "queryName": "f_pays",
+                    "displayName": "Pays"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Pays",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filtre-categorie",
+            "queries": [
+              {
+                "name": "f_categorie",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "categorie",
+                      "expression": "`categorie`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "categorie",
+                    "queryName": "f_categorie",
+                    "displayName": "Catégorie"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Catégorie",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filtre-segment",
+            "queries": [
+              {
+                "name": "f_segment",
+                "query": {
+                  "datasetName": "ds_ventes",
+                  "fields": [
+                    {
+                      "name": "segment",
+                      "expression": "`segment`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "segment",
+                    "queryName": "f_segment",
+                    "displayName": "Segment"
+                  }
+                ]
+              },
+              "frame": {
+                "title": "Segment",
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 2
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#F7F9FB",
+        "dark": "#1F272D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#11171C"
+      },
+      "widgetBorderColor": {
+        "light": "#FFFFFF",
+        "dark": "#11171C"
+      },
+      "fontColor": {
+        "light": "#11171C",
+        "dark": "#E8ECF0"
+      },
+      "selectionColor": {
+        "light": "#2272B4",
+        "dark": "#8ACAFF"
+      },
+      "visualizationColors": [
+        "#0072B2",
+        "#E69F00",
+        "#009E73",
+        "#CC79A7",
+        "#D55E00",
+        "#56B4E9",
+        "#F0E442"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}

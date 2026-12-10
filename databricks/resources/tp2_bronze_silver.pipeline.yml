@@ -1,0 +1,15 @@
+# Pipeline 1 : Bronze (Auto Loader) + Silver (nettoyage, quarantaine, SCD2, dim_temps)
+resources:
+  pipelines:
+    tp2_bronze_silver:
+      name: tp2_bronze_silver
+      catalog: ${var.catalog}
+      schema: silver
+      serverless: true
+      continuous: false
+      root_path: ../src/pipelines/bronze_silver
+      libraries:
+        - glob:
+            include: ../src/pipelines/bronze_silver/**
+      configuration:
+        landing_path: /Volumes/${var.catalog}/bronze/landing
