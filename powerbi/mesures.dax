@@ -1,0 +1,62 @@
+// =====================================================================================
+// Mesures DAX - TP2 Lakehouse BI (Partie 5.2)
+// À créer dans une table vide nommée "Mesures" (Accueil > Entrer des données > Charger).
+// Les tables doivent être renommées sans le préfixe "gold " (voir docs/POWERBI_GUIDE.md).
+// =====================================================================================
+
+// ---------- a. Chiffre d'affaires net des retours (les retours sont négatifs, décision Q12)
+CA Total =
+SUM ( fact_ventes[montant_tnd] )
+
+// ---------- b. Panier moyen (CA par ligne de vente)
+Panier Moyen =
+DIVIDE ( [CA Total], COUNTROWS ( fact_ventes ) )
+
+// ---------- c. Part des lignes de type RETOUR
+Taux Retour =
+DIVIDE (
+    COUNTROWS ( FILTER ( fact_ventes, fact_ventes[type_vente] = "RETOUR" ) ),
+    COUNTROWS ( fact_ventes )
+)
+
+// ---------- d. CA de la même période l'année précédente
+//            (dim_temps doit être marquée comme table de dates)
+CA Année Précédente =
+CALCULATE ( [CA Total], SAMEPERIODLASTYEAR ( dim_temps[date] ) )
+
+// ---------- e. Croissance par rapport à l'année précédente
+//            Ne s'affiche que si une seule année est sélectionnée : sur toute la période,
+//            SAMEPERIODLASTYEAR décale tout le calendrier et la comparaison n'a pas de sens.
+Croissance % =
+IF (
+    HASONEVALUE ( dim_temps[annee] ),
+    DIVIDE ( [CA Total] - [CA Année Précédente], [CA Année Précédente] )
+)
+
+// ---------- f. Rang du client selon le CA
+//            Énoncé : RANKX ( ALL ( dim_clients_current ), [CA Total] ).
+//            Adapté au modèle SCD2 (décision Q23) : fact_ventes est reliée à dim_clients
+//            (toutes les versions). On classe par client_id pour qu'un client qui a
+//            déménagé (client 2 : Londres puis Paris) compte une seule fois.
+Top 5 Clients =
+IF (
+    HASONEVALUE ( dim_clients[client_id] ),
+    RANKX ( ALL ( dim_clients[client_id] ), [CA Total], , DESC, DENSE )
+)
+
+// ---------- g. CA cumulé depuis le début de l'historique
+CA Cumulé =
+CALCULATE (
+    [CA Total],
+    FILTER ( ALL ( dim_temps ), dim_temps[date] <= MAX ( dim_temps[date] ) )
+)
+
+// ---------- Mesures complémentaires pour la page 2 (Analyse des retours)
+Nb Retours =
+CALCULATE ( COUNTROWS ( fact_ventes ), fact_ventes[type_vente] = "RETOUR" )
+
+Quantité Retournée =
+- CALCULATE ( SUM ( fact_ventes[quantite] ), fact_ventes[type_vente] = "RETOUR" )
+
+Montant Retourné =
+- CALCULATE ( [CA Total], fact_ventes[type_vente] = "RETOUR" )

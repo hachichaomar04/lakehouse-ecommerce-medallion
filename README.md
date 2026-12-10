@@ -109,7 +109,7 @@ Sur les 6 765 lignes réelles, la table tient en quelques pages : les gains sont
 - [x] Partie 2 : Bronze (batch + micro-batch)
 - [x] Partie 3 : Silver (nettoyage, quarantaine, SCD2, dim_temps)
 - [x] Partie 4 : Gold (étoile, index, partitionnement, EXPLAIN ANALYZE)
-- [ ] Partie 5 : Power BI (modèle, DAX, dashboard)
+- [ ] Partie 5 : Power BI (modèle, DAX, dashboard) : guide et mesures prêts ([`docs/POWERBI_GUIDE.md`](docs/POWERBI_GUIDE.md), [`powerbi/mesures.dax`](powerbi/mesures.dax)) ; `.pbix` à construire. Version Databricks : dashboard AI/BI déjà en place
 - [x] Partie 6 : automatisation `run_pipeline.bat` + contrôle qualité
 
 ## Résultats clés du profiling
