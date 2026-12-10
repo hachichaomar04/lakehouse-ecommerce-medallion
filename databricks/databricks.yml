@@ -27,6 +27,7 @@ variables:
 targets:
   # L'espace de travail vient du profil CLI choisi (--profile <nom>) : aucune adresse
   # d'espace n'est écrite dans le dépôt.
+  # Pas de "mode: development" : les ressources gardent leur nom propre, sans le préfixe
+  # "[dev <utilisateur>]" (projet personnel, une seule cible).
   dev:
-    mode: development
     default: true

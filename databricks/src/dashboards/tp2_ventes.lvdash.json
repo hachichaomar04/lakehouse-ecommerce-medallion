@@ -52,10 +52,13 @@
         "  FROM fact_ventes f JOIN dim_temps t ON t.date_key = f.date_key\n",
         "  GROUP BY t.annee\n",
         ")\n",
+        ", g AS (\n",
+        "  SELECT annee, ca, LAG(ca) OVER (ORDER BY annee) AS ca_prec FROM a\n",
+        ")\n",
         "SELECT CAST(annee AS STRING) AS annee, ca,\n",
-        "       LAG(ca) OVER (ORDER BY annee) AS ca_annee_precedente,\n",
-        "       (ca - LAG(ca) OVER (ORDER BY annee)) / LAG(ca) OVER (ORDER BY annee) AS croissance\n",
-        "FROM a\n",
+        "       coalesce(translate(format_number(ca_prec, 2), ',.', ' ,'), '\\u2014') AS ca_annee_precedente,\n",
+        "       coalesce(concat(translate(format_number(100 * (ca - ca_prec) / ca_prec, 2), ',.', ' ,'), ' %'), '\\u2014') AS croissance\n",
+        "FROM g\n",
         "ORDER BY annee\n"
       ]
     },
@@ -234,9 +237,8 @@
                   "displayName": "Panier Moyen",
                   "format": {
                     "type": "number-plain",
-                    "abbreviation": "compact",
                     "decimalPlaces": {
-                      "type": "max",
+                      "type": "exact",
                       "places": 2
                     }
                   },
@@ -382,7 +384,7 @@
                   "scale": {
                     "type": "categorical",
                     "sort": {
-                      "by": "value"
+                      "by": "y-reversed"
                     }
                   }
                 },
@@ -468,7 +470,7 @@
                   "scale": {
                     "type": "categorical",
                     "sort": {
-                      "by": "value"
+                      "by": "x-reversed"
                     }
                   }
                 },
@@ -525,7 +527,7 @@
                   "scale": {
                     "type": "categorical",
                     "sort": {
-                      "by": "value"
+                      "by": "y-reversed"
                     }
                   }
                 },
@@ -607,9 +609,30 @@
                   }
                 }
               },
+              "annotations": [
+                {
+                  "type": "vertical-line",
+                  "encodings": {
+                    "x": {
+                      "dataValue": "2024-12-01T00:00:00.000",
+                      "dataType": "DATETIME"
+                    },
+                    "label": {
+                      "value": "Déc. 2024 partiel"
+                    },
+                    "color": {
+                      "value": {
+                        "hex": "#D55E00"
+                      }
+                    }
+                  }
+                }
+              ],
               "frame": {
                 "title": "CA mensuel",
-                "showTitle": true
+                "showTitle": true,
+                "description": "Décembre 2024 est incomplet : les données s'arrêtent le 21/12/2024.",
+                "showDescription": true
               }
             }
           },
@@ -835,25 +858,11 @@
                   },
                   {
                     "fieldName": "ca_annee_precedente",
-                    "displayName": "CA année précédente",
-                    "format": {
-                      "type": "number",
-                      "decimalPlaces": {
-                        "type": "exact",
-                        "places": 2
-                      }
-                    }
+                    "displayName": "CA année précédente"
                   },
                   {
                     "fieldName": "croissance",
-                    "displayName": "Croissance",
-                    "format": {
-                      "type": "number-percent",
-                      "decimalPlaces": {
-                        "type": "max",
-                        "places": 2
-                      }
-                    }
+                    "displayName": "Croissance"
                   }
                 ]
               },
@@ -1085,7 +1094,7 @@
                   "scale": {
                     "type": "categorical",
                     "sort": {
-                      "by": "value"
+                      "by": "y-reversed"
                     }
                   }
                 },
@@ -1149,7 +1158,7 @@
                   "scale": {
                     "type": "categorical",
                     "sort": {
-                      "by": "value"
+                      "by": "y-reversed"
                     }
                   }
                 },
@@ -1263,7 +1272,7 @@
             "x": 0,
             "y": 11,
             "width": 12,
-            "height": 6
+            "height": 9
           }
         }
       ]
